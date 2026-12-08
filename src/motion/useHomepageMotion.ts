@@ -42,8 +42,9 @@ export function useHomepageMotion(rootRef: RefObject<HTMLDivElement>) {
         const hero = root.querySelector<HTMLElement>('.hero-banner');
         const heroImage = hero?.querySelector('.opening-montage, video, img');
         if (hero && heroImage) {
+          const isVideo = heroImage instanceof HTMLVideoElement;
           const entrance = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
-          entrance.fromTo(heroImage, { clipPath: 'inset(0 0 100% 0)', scale: 1.12 },
+          entrance.fromTo(heroImage, { clipPath: 'inset(0 0 100% 0)', scale: isVideo ? 1 : 1.12 },
             { clipPath: 'inset(0 0 0% 0)', scale: 1, duration: 1.5 })
             .fromTo(all('.hero-line>span'), { yPercent: 110, autoAlpha: 0 },
               { yPercent: 0, autoAlpha: 1, duration: .9, stagger: .1 }, .25)
@@ -54,7 +55,9 @@ export function useHomepageMotion(rootRef: RefObject<HTMLDivElement>) {
           if (document.querySelector('.site-preloader')) window.addEventListener('accumax:ready', play, { once: true });
           else play();
           cleanups.push(() => window.removeEventListener('accumax:ready', play));
-          gsap.to(heroImage, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+          if (!isVideo) {
+            gsap.to(heroImage, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+          }
         }
 
         const about = root.querySelector('.about-block');

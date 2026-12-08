@@ -2,7 +2,7 @@ import { FIELD_IMAGES } from '../field-images';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { useReadyImageSelection } from '../motion/useReadyImageSelection';
-import film from '../assets/home banners/ACPL-23-11-26.mp4';
+import film from '../assets/home banners/home banner.mp4';
 
 export function OpeningFilm({ poster }: { poster: string }) {
   const reduced = useReducedMotion();

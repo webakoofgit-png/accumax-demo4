@@ -2,7 +2,7 @@
 .home-page{--motion-accent:#dd693b;min-width:0;overflow:clip}
 .home-page .motion-line,.home-page .hero-line{display:block;overflow:clip;padding-bottom:.1em;margin-bottom:-.1em}
 .home-page .motion-line>span,.home-page .hero-line>span{display:block}
-.home-page .hero-banner-image{top:-5%;height:110%;transform-origin:50% 45%}
+.home-page .opening-frame{top:-5%;height:110%;transform-origin:50% 45%}
 .home-page .hero-banner .hero-copy{position:relative}
 .home-page .hero-outline .hero-line{line-height:1.12}
 .home-page .hero-banner .hero-actions{flex-wrap:wrap}
