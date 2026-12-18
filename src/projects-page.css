@@ -38,16 +38,16 @@
 #root .project-register-filters label { margin: 0; gap: 8px; font-family: inherit; font-size: 12px; font-weight: 500; color: #242522; }
 #root .project-register-filters input,
 #root .project-register-filters select { padding: 11px 12px; border: 1px solid var(--line); background: #fff; border-radius: 4px; font: inherit; font-size: 15px; }
-.project-register-table-wrap { overflow-x: auto; border-top: 1px solid var(--line); }
-.project-register { width: 100%; border-collapse: collapse; min-width: 980px; font-family: inherit; font-size: var(--body-copy-size, 18px); }
+.project-register-table-wrap { overflow-x: auto; border: 1px solid var(--line); }
+.project-register { width: 100%; border-collapse: collapse; min-width: 980px; font-family: inherit; font-size: 16px; }
 .project-register th, .project-register td { padding: 18px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; line-height: 1.8; font-family: inherit; font-weight: 400; }
-.project-register thead th { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: #687066; background: #f0efe9; }
+.project-register thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: #687066; background: #f0efe9; }
 .project-register tbody th { font-weight: 600; min-width: 220px; }
 .project-register tbody td:nth-child(3) { min-width: 190px; }
 .project-register tbody td:nth-child(4) { min-width: 220px; }
 .project-register tbody tr:hover { background: #fff; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-#root #main .projects-page-count { font-family: 'DM Sans', Arial, sans-serif; font-size: var(--body-copy-size, 18px);color: #687066;margin: 20px 0; }
+#root #main .projects-page-count { font-family: 'DM Sans', Arial, sans-serif; font-size: 16px;color: #687066;margin: 20px 0; }
 .projects-page-grid { display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: 24px; }
 .projects-page-card {
   display: flex;flex-direction: column;min-width: 0;overflow: hidden;
