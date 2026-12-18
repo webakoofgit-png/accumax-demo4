@@ -25,8 +25,8 @@ import gisDetail from './assets/all images/gis-detail-575.webp';
 export const FIELD_IMAGES = {
   electricalEpc, electricalEpcPreview, gisHall, outdoorSubstation,
   siteInstallation, transformer, switchgearPanels, team,
-  siteTeam, controlPanels, testing, relayTestKit, solar, ev, fabrication,
-  gisAccess, siteLifting, transformerErection,
+  siteTeam, teamGroup, controlPanels, electricalPanel, testing, relayTestKit, solar, ev, fabrication,
+  cableTrays, gisAccess, gisDetail, siteLifting, transformerErection,
 };
 
 export const FIELD_GALLERY = [

@@ -56,6 +56,7 @@ export type Industry = {
   name: string;
   image: string;
   applications: string;
+  typicalScopes?: string[];
 };
 
 export type ExpertiseCategory = {
@@ -75,14 +76,14 @@ const category = (num: string, title: string, slug: string): ExpertiseCategory =
 
 export const EXPERTISE_CATEGORIES: ExpertiseCategory[] = [
   category('01', 'EPC', 'epc-projects'),
-  category('02', 'Live Electrical Panel Cleaning', 'panel-cleaning'),
-  category('03', 'Substation', 'substation-testing-commissioning'),
+  { ...category('02', 'Live Electrical & Control Panel Cleaning', 'panel-cleaning'), short: 'Discuss electrical panel cleaning, equipment suitability and site requirements with our team.' },
+  { ...category('03', 'Substation – GIS / AIS', 'substation-testing-commissioning'), short: 'Coordinated testing and commissioning for GIS, AIS, automation and E-House systems.' },
   category('04', 'Relay', 'scada-relay-testing'),
   category('05', 'Exports', 'export'),
   category('06', 'Fabrication', 'fabrication-civil-work'),
   category('07', 'Solar & EV', 'solar-ev-station'),
   {
-    ...category('08', 'GIS & Trading', 'gis-erection-supervision'),
+    ...category('08', 'Trading', 'gis-erection-supervision'),
     relatedSlug: 'trading',
     short: 'GIS erection and supervision, alongside electrical equipment, tools and installation material supply.',
     points: [...SERVICES.find(item => item.slug === 'gis-erection-supervision')!.capabilities,
@@ -115,59 +116,67 @@ export const HOME_EXPERTISE_CATEGORIES: ExpertiseCategory[] = [
 export const FEATURED_INDUSTRIES = [
   {
     slug: 'power-utilities', name: 'Power Utilities', image: powerUtilitiesPhoto,
-    applications: 'GIS and AIS substations, protection testing and automation',
     overview: 'Plan new substations and upgrades to existing utility assets with a coordinated scope for switchgear installation, protection testing, automation and commissioning.',
     focus: 'Share the voltage level, single-line diagram and interfaces with existing equipment. For upgrades, identify outage windows and the protection schemes affected by the work.',
-    services: ['gis-erection-supervision', 'scada-relay-testing', 'substation-testing-commissioning'],
+    applications: 'Substation bays, relay testing and SCADA.',
+    services: ['scada-relay-testing', 'substation-testing-commissioning', 'gis-erection-supervision'],
+    typicalScopes: ['GIS and AIS bay erection, equipment testing and commissioning', 'Relay retrofits, interlock checks and SCADA interface testing', 'Construction and test sequencing for new bays and existing stations'],
   },
   {
     slug: 'data-centers', name: 'Data Centers', image: dataCentresPhoto,
-    applications: 'Electrical EPC, substation systems and E-House solutions',
+    applications: 'Incoming power, transformers and commissioning.',
     overview: 'Coordinate incoming power, substations and prefabricated E-Houses for new data centres and phased capacity expansions.',
     focus: 'Share the planned load by phase, utility connection requirements and the space available for electrical equipment. Note any systems that must stay in operation during an expansion.',
-    services: ['epc-projects', 'gis-erection-supervision', 'substation-testing-commissioning'],
+    services: ['epc-projects', 'substation-testing-commissioning', 'gis-erection-supervision'],
+    typicalScopes: ['Incoming substation and transformer packages', 'Power distribution, bus trunking and cable installation', 'Commissioning plans aligned with phased load and existing live operations'],
   },
   {
     slug: 'automobiles', name: 'Automobiles', image: automobilesPhoto,
-    applications: 'Industrial electrical infrastructure and EV charging',
+    applications: 'Plant distribution, protection and panel maintenance.',
     overview: 'Plan electrical infrastructure for automotive plants, production-line expansions and on-site EV charging. Coordinate equipment and commissioning around the plant’s operating schedule.',
     focus: 'Identify the production areas affected, changes in load, available shutdown windows and any proposed charging locations.',
     services: ['epc-projects', 'substation-testing-commissioning', 'solar-ev-station'],
+    typicalScopes: ['HT and LT panel installation, cabling and earthing', 'Relay testing and shutdown work for running plants', 'Equipment and maintenance scopes aligned with plant production schedules'],
   },
   {
     slug: 'refineries', name: 'Refineries', image: refineriesPhoto,
-    applications: 'Electrical infrastructure, SCADA and protection testing',
+    applications: 'Switchgear, protection upgrades and testing.',
     overview: 'Bring electrical infrastructure, monitoring and protection testing into a coordinated scope for refinery upgrades and new installations.',
     focus: 'Provide the existing protection and control drawings, site access requirements and the commissioning windows available for each area.',
     services: ['epc-projects', 'scada-relay-testing', 'substation-testing-commissioning'],
+    typicalScopes: ['Medium-voltage panel testing and retrofit scopes', 'Transformer and bus duct installation and commissioning', 'Protection or control checks coordinated with agreed shutdown windows'],
   },
   {
     slug: 'chemical-industries', name: 'Chemical Industries', image: chemicalPhoto,
-    applications: 'Substation infrastructure and electrical project support',
+    applications: 'Plant power, transformer testing and maintenance.',
     overview: 'Coordinate substation, civil and electrical works for chemical plants, including upgrades that need to fit around existing operations.',
     focus: 'Share plant layouts, equipment specifications and the site’s access, area classification and safety requirements before the scope is agreed.',
-    services: ['epc-projects', 'fabrication-civil-work', 'substation-testing-commissioning'],
+    services: ['epc-projects', 'substation-testing-commissioning', 'fabrication-civil-work'],
+    typicalScopes: ['Plant power distribution and switchgear packages', 'Bus trunking and transformer testing', 'Panel maintenance aligned with the site’s access and area requirements'],
   },
   {
     slug: 'pharmaceutical', name: 'Pharmaceutical', image: pharmaceuticalPhoto,
-    applications: 'Electrical EPC, testing and maintenance support',
+    applications: 'Electrical installation, relay retrofit and maintenance.',
     overview: 'Plan electrical installation, testing and maintenance for pharmaceutical facilities, from new production areas to upgrades in an operating plant.',
     focus: 'Identify critical loads, site access limits and maintenance windows. Share any documentation or handover requirements that apply to the facility.',
-    services: ['epc-projects', 'substation-testing-commissioning', 'panel-cleaning'],
+    services: ['epc-projects', 'panel-cleaning', 'substation-testing-commissioning'],
+    typicalScopes: ['Incoming HT panels and relay retrofit packages', 'Distribution and test plans around critical process and utility loads', 'Handover records coordinated with plant documentation requirements'],
   },
 ];
 
 export const INDUSTRIES: Industry[] = [
   ...FEATURED_INDUSTRIES,
-  { name: "Food & Beverage", image: foodBeveragePhoto, applications: "Industrial electrical systems and equipment supply" },
-  { name: "Cement Industries", image: cementPhoto, applications: "Substations, electrical works and commissioning" },
-  { name: "Metro", image: metroPhoto, applications: "Power infrastructure, substations and electrical works" },
-  { name: "EV Stations", image: evStationsPhoto, applications: "Solar generation, charging infrastructure and load management" },
-  { name: "Textile Industries", image: textilesPhoto, applications: "Electrical installation, substation and AMC requirements" },
-  { name: "Mining Industry", image: miningPhoto, applications: "Substation infrastructure, electrical systems and testing" },
-  { name: "Plastic Industries", image: plasticsPhoto, applications: "Electrical installation, automation and equipment supply" },
-  { name: "Educational", image: educationPhoto, applications: "Electrical infrastructure, maintenance and equipment supply" },
-  { name: "Pulp & Paper", image: pulpPaperPhoto, applications: "Industrial electrical systems, testing and maintenance" },
+  { name: "Food & Beverage", image: foodBeveragePhoto, applications: "Plant power, motor control and maintenance." },
+  { name: "Cement Industries", image: cementPhoto, applications: "MCC and PCC panels, drives and electrical works." },
+  { name: "Metro", image: metroPhoto, applications: "Substations, panels, cabling and earthing." },
+  { name: "EV Stations", image: evStationsPhoto, applications: "Charging infrastructure for depots and businesses." },
+  { name: "Textile Industries", image: textilesPhoto, applications: "Power distribution and plant maintenance." },
+  { name: "Mining Industry", image: miningPhoto, applications: "Grid connection, substations and commissioning." },
+  { name: "Plastic Industries", image: plasticsPhoto, applications: "Power distribution and production line controls." },
+  { name: "Educational", image: educationPhoto, applications: "Campus power and equipment maintenance." },
+  { name: "Pulp & Paper", image: pulpPaperPhoto, applications: "Electrical testing and mill maintenance." },
+  { name: "Steel & Metals", image: powerUtilitiesPhoto, applications: "GIS, transformers and shutdown testing." },
+  { name: "Solar & Renewable Energy", image: FIELD_IMAGES.solar, applications: "Solar EPC, grid connection and testing." },
 ];
 
 /** Company scope and contact details checked against accumaxcontrols.com. Detailed service scopes and sample project profiles require company review. */
@@ -178,58 +187,175 @@ export type Project = {
   title: string;
   image: string;
   scope: string[];
+  featuredLabel?: string;
+  featuredMeta?: string;
+  featuredDescription?: string;
 };
 
 export const PROJECTS: Project[] = [
   {
     slug: "gis-substation-erection",
     num: "01",
-    category: "GIS Substation",
-    title: "Gas-Insulated Switchgear Erection",
-    image: FIELD_IMAGES.gisHall,
+    category: "Solar",
+    title: "Alkuti Solar Power Plant",
+    image: FIELD_IMAGES.solar,
+    featuredLabel: "Solar & Renewable Energy",
+    featuredMeta: "18 MW AC / 23.5 MW DC",
+    featuredDescription: "Ground-mounted solar EPC and civil works in Alkuti, Maharashtra. The ACPL package excluded inverters and modules.",
     scope: ["Bay assembly & alignment", "SF6 gas handling", "Testing & commissioning interface"],
   },
   {
     slug: "ais-substation-epc",
     num: "02",
     category: "AIS Substation",
-    title: "Air-Insulated Substation EPC Package",
+    title: "AdaniConneX Data Centre",
     image: FIELD_IMAGES.outdoorSubstation,
+    featuredLabel: "Substations, GIS & AIS",
+    featuredMeta: "220 kV GIS · 35 MVA transformers",
+    featuredDescription: "At the PCMC data centre in Pune, ACPL erected, tested and commissioned 220 kV GIS panels and 35 MVA power transformers.",
     scope: ["Civil & electrical works", "Primary plant erection", "Energisation support"],
   },
   {
     slug: "solar-power-project",
     num: "03",
-    category: "Solar",
-    title: "Ground-Mounted Solar Power Plant",
-    image: FIELD_IMAGES.solar,
+    category: "Exports",
+    title: "Kiaka and Nobéré Substation Package",
+    image: FIELD_IMAGES.transformer,
+    featuredLabel: "Exports & Engineered Supply",
+    featuredMeta: "225 kV · Burkina Faso",
+    featuredDescription: "ACPL supplied switchyard equipment, panels, SCADA and cabling, and supported site erection and commissioning in Burkina Faso.",
     scope: ["Module mounting structures", "Inverter & transformer installation", "Grid evacuation"],
   },
   {
     slug: "relay-panel-commissioning",
     num: "04",
     category: "Protection",
-    title: "Relay Panel Testing & Commissioning",
+    title: "DMIC Electrical Commissioning",
     image: FIELD_IMAGES.testing,
+    featuredLabel: "Electrical Testing & Commissioning",
+    featuredMeta: "25 MVA transformer · 280 panels",
+    featuredDescription: "ACPL tested and commissioned a 25 MVA transformer and supported diagnostics and verification across 280 electrical panels.",
     scope: ["Relay programming", "Setting calculations", "Secondary injection testing"],
   },
   {
     slug: "ehouse-solution",
     num: "05",
     category: "E-House",
-    title: "Prefabricated E-House Power Solution",
+    title: "Volkswagen Car Plant, Chakan",
     image: FIELD_IMAGES.siteInstallation,
+    featuredLabel: "EPC & Electrical Execution",
+    featuredMeta: "22 kV HT power infrastructure",
+    featuredDescription: "ACPL erected, tested and commissioned 22 kV HT panels and associated systems. Its scope included earthing, cabling and liaison.",
     scope: ["E-House fabrication", "Equipment integration", "Site installation"],
   },
   {
     slug: "ev-charging-infrastructure",
     num: "06",
     category: "EV Infrastructure",
-    title: "EV Charging Station Network",
+    title: "BEST Marol Bus Charging Depot",
     image: FIELD_IMAGES.ev,
+    featuredLabel: "EPC & Electrical Execution",
+    featuredMeta: "8 × 450 kW charger foundations",
+    featuredDescription: "ACPL supplied and commissioned electrical equipment and completed civil works for eight 450 kW charger foundations.",
     scope: ["Charger installation", "Load management", "O&M support"],
   },
 ];
+
+export type ProjectRecord = {
+  id: number;
+  name: string;
+  industry: string;
+  market: 'Domestic' | 'International';
+  service: string;
+  scope: string;
+};
+
+const registerRows: Array<[string, string, ProjectRecord['market'], string]> = [
+  ['Volkswagen Car Plant, Chakan', 'Automotive', 'Domestic', 'EPC & Electrical Execution'],
+  ['Skoda Volkswagen car plant, Chakan, Pune', 'Automotive', 'Domestic', 'EPC & Electrical Execution'],
+  ['Dangote Cement Plant, Côte d’Ivoire (as listed in the register)', 'Cement & Building Materials', 'International', 'EPC & Electrical Execution'],
+  ['Dalmia Cement Plant', 'Cement & Building Materials', 'Domestic', 'EPC & Electrical Execution'],
+  ['Colt Data Centre, Airoli, Navi Mumbai', 'Data Centres & IT', 'Domestic', 'EPC & Electrical Execution'],
+  ['STT Data center Dighi', 'Data Centres & IT', 'Domestic', 'EPC & Electrical Execution'],
+  ['NPLPL, Jainagar, Navi Mumbai', 'Data Centres & IT', 'Domestic', 'EPC & Electrical Execution'],
+  ['HCL Tech, Noida (IT Company)', 'Data Centres & IT', 'Domestic', 'EPC & Electrical Execution'],
+  ['India Bulls, Mumbai', 'Data Centres & IT', 'Domestic', 'EPC & Electrical Execution'],
+  ['Capchem, Pune', 'Data Centres & IT', 'Domestic', 'EPC & Electrical Execution'],
+  ['BEST, Marol Depot, Mumbai', 'EV Charging & E-Mobility', 'Domestic', 'EPC & Electrical Execution'],
+  ['Mondolez, Baddi, Himachal Pradesh', 'Industrial Manufacturing', 'Domestic', 'EPC & Electrical Execution'],
+  ['Serum Institute, Pune', 'Industrial Manufacturing', 'Domestic', 'EPC & Electrical Execution'],
+  ['Delhi Metro Rail Corporation, Delhi', 'Metro & Rail Infrastructure', 'Domestic', 'EPC & Electrical Execution'],
+  ['Pune Metro line 3', 'Metro & Rail Infrastructure', 'Domestic', 'EPC & Electrical Execution'],
+  ['Assam Bio Refinery', 'Oil, Gas & Refineries', 'Domestic', 'EPC & Electrical Execution'],
+  ['NTPC Unchahar, Uttar Pradesh', 'Power Utilities & Substations', 'Domestic', 'EPC & Electrical Execution'],
+  ['18 MW AC Alkuti Solar Project for MAHAGENCO', 'Solar & Renewable Energy', 'Domestic', 'Solar & Renewable Energy'],
+  ['AdaniConneX Data Centre, PCMC, Pune', 'Data Centres & IT', 'Domestic', 'Substations, GIS & AIS'],
+  ['MEIL, Hyderabad', 'Data Centres & IT', 'Domestic', 'Substations, GIS & AIS'],
+  ['NPLPL Raheja Data Centre', 'Data Centres & IT', 'Domestic', 'Substations, GIS & AIS'],
+  ['Bridgestone Tyres, Chakan, Pune', 'Industrial Manufacturing', 'Domestic', 'Substations, GIS & AIS'],
+  ['ABRPL Bio Refinery', 'Oil, Gas & Refineries', 'Domestic', 'Substations, GIS & AIS'],
+  ['132 kV substations, Bamboré, Burkina Faso', 'Power Utilities & Substations', 'International', 'Substations, GIS & AIS'],
+  ['APSPDCL, Tirupati, Andhra Pradesh', 'Power Utilities & Substations', 'Domestic', 'Substations, GIS & AIS'],
+  ['DPU, PCMC, Pune', 'Power Utilities & Substations', 'Domestic', 'Substations, GIS & AIS'],
+  ['Lodha, Kalyan, Thane', 'Power Utilities & Substations', 'Domestic', 'Substations, GIS & AIS'],
+  ['Asahi Glass', 'Power Utilities & Substations', 'Domestic', 'Substations, GIS & AIS'],
+  ['Tata Steel', 'Steel & Metals', 'Domestic', 'Substations, GIS & AIS'],
+  ['Naval Dockyard, Mumbai', 'Defence & Marine', 'Domestic', 'O&M & AMC'],
+  ['Rebel Foods Pune', 'Industrial Manufacturing', 'Domestic', 'O&M & AMC'],
+  ['Tata Motors, Pimpri, Pune', 'Automotive', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['Kirloskar Oil Engine, Kolhapur', 'Automotive', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['Gestamp India Automotive, Pune', 'Automotive', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['Fiat India Automobiles Pvt Ltd, Pune', 'Automotive', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['Classic Wheels, Pune', 'Automotive', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['Supreme Industries, Vapi', 'Automotive', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['Asian Paints, Khandala, Satara', 'Chemicals & Process Industries', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['Bharat Forge', 'Industrial Manufacturing', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['Tridnet Ltd, Bhopal', 'Industrial Manufacturing', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['Motherson, Noida', 'Industrial Manufacturing', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['PBW Bearings, Rajkot', 'Industrial Manufacturing', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['BG Shirke, Pune', 'Industrial Manufacturing', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['AIA Engineering, Ahmedabad', 'Industrial Manufacturing', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['Addision Ltd., Chennai', 'Industrial Manufacturing', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['Jayesh Industries, Khopoli', 'Industrial Manufacturing', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['ILJIN Global, Khandala, Satara', 'Industrial Manufacturing', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['Uno Minda Ranjangaon, Pune', 'Industrial Manufacturing', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['Sun Power Engineering, Mozambique', 'Solar & Renewable Energy', 'International', 'Live Panel Cleaning & NWK'],
+  ['JSW Steel, Mathura', 'Steel & Metals', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['Jindal Stainless, Khopoli', 'Steel & Metals', 'Domestic', 'Live Panel Cleaning & NWK'],
+  ['Mahindra & Mahindra Ltd, Chakan', 'Automotive', 'Domestic', 'Electrical Testing & Commissioning'],
+  ['Honda Motorcycle & Scooter India', 'Automotive', 'Domestic', 'Electrical Testing & Commissioning'],
+  ['Fiat India Automobiles Pvt Ltd', 'Automotive', 'Domestic', 'Electrical Testing & Commissioning'],
+  ['FACT Kochi, Kerala (Chemical company)', 'Chemicals & Process Industries', 'Domestic', 'Electrical Testing & Commissioning'],
+  ['LAMCO, Pune', 'Electrical Equipment Manufacturing', 'Domestic', 'Electrical Testing & Commissioning'],
+  ['DMIC, Noida', 'Industrial Manufacturing', 'Domestic', 'Electrical Testing & Commissioning'],
+  ['AMC Company, Hadapsar, Pune', 'Industrial Manufacturing', 'Domestic', 'Electrical Testing & Commissioning'],
+  ['C&S electric', 'Industrial Manufacturing', 'Domestic', 'Electrical Testing & Commissioning'],
+  ['Reliance Refinery, Jamnagar', 'Oil, Gas & Refineries', 'Domestic', 'Electrical Testing & Commissioning'],
+  ['Advada Solar, Dhule', 'Solar & Renewable Energy', 'Domestic', 'Electrical Testing & Commissioning'],
+  ['225 MW ICOG Panel Relay Testing at Solar Plant at JSW Rampura', 'Solar & Renewable Energy', 'Domestic', 'Electrical Testing & Commissioning'],
+  ['Onix 25MW Solar Plant Testing, Khambaliya, Jamnagar', 'Solar & Renewable Energy', 'Domestic', 'Electrical Testing & Commissioning'],
+  ['North Karanpura, Jharkhand', 'Steel & Metals', 'Domestic', 'Electrical Testing & Commissioning'],
+  ['JSW MI, Thane', 'Steel & Metals', 'Domestic', 'Electrical Testing & Commissioning'],
+  ['JSW Mangalore Port, Karnataka', 'Steel & Metals', 'Domestic', 'Electrical Testing & Commissioning'],
+  ['ISMT Jejuri - Steel Plant', 'Steel & Metals', 'Domestic', 'Electrical Testing & Commissioning'],
+  ['225 kV substation package, Kiaka and Nobéré, Burkina Faso', 'Power Utilities & Substations', 'International', 'Exports & Engineered Supply'],
+  ['Nyanzaga Gold Mine grid connection', 'Power Utilities & Substations', 'International', 'Exports & Engineered Supply'],
+  ['Tororo Cement, Moroto, Uganda', 'Cement & Building Materials', 'International', 'EPC & Electrical Execution'],
+];
+
+const registerScopes = [
+  'Erection, testing and commissioning of 22 kV HT panels and associated EMS and BDE systems, including earthing, cabling and liaison with MSEDCL and the electrical inspectorate.',
+  'Erection, testing and commissioning of 22/0.4 kV CSS (10 units), 3000A Bus Trunking with tap off boxes, testing.',
+  'Erection supervision and witnessing testing and commissioning of MCC and PCC panels along with various motors and drives for ThyssenKrupp Industries Pvt. Ltd.',
+  'Erection Services C&I.',
+  'Erection, testing and commissioning of CSS (06 units), 11/0.415 kV transformers, LT panel and cabling work at terrace floor (35 m height).',
+  'Cable tray installation and fabrication. Cable laying for STT Data Centre.',
+];
+
+export const PROJECT_REGISTER: ProjectRecord[] = registerRows.map(([name, industry, market, service], index) => ({
+  id: index + 1, name, industry, market, service,
+  scope: registerScopes[index] ?? 'Recorded project scope available in the ACPL project register.',
+}));
 
 export const CLIENT_LOGOS = Object.entries(import.meta.glob('/src/assets/client logos/*.{jpg,jpeg,png,webp,svg}', { eager: true, query: '?url', import: 'default' })).filter(([path]) => !/^c(?:[1-9]|1[0-9]|2[0-4])\.jpg$/i.test(path.split('/').pop() ?? '')).map(([, url]) => url) as string[];
 

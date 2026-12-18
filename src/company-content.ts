@@ -5,15 +5,16 @@ export const COMPANY_PROFILE = {
   introduction: 'Power infrastructure needs clear thinking and precise execution. Based in Pune, Accumax Controls brings engineering, site services and equipment supply together for substations, industrial power systems, solar projects and EV charging.',
   capabilities: 'From GIS and AIS substations to automation, testing and commissioning, we connect the systems that keep power moving. Our scope also includes E-House solutions, annual maintenance, system audits, relay programming and protection settings.',
   supply: 'Our import and export offering connects project teams with substation equipment, testing kits, panels, cables and installation accessories. Tools, safety equipment, construction materials and FRP products support the wider site requirement.',
-  mission: 'Deliver customer satisfaction through dependable service, product quality, responsive support and safe working practices. Provide practical, cost-conscious electrical solutions with clear communication throughout planning and execution.',
-  vision: 'Become a preferred partner for energy projects through skilled engineering teams, suitable materials and specialist tools that meet customer expectations.',
-  values: ['Integrity', 'Environment, Health & Safety', 'Quality', 'Teamwork', 'Trust'],
+  mission: 'Deliver safe and reliable engineering solutions. Apply sound judgement and specialist expertise. Keep customers informed and take responsibility. Improve our work at every stage.',
+  vision: 'Be a trusted partner in energy and infrastructure. Set a high standard for quality and safety. Use innovation to solve practical challenges. Earn confidence through dependable delivery.',
+  values: ['Integrity guides our decisions. Safety and quality guide our work. Teamwork keeps people accountable, and trust grows through clear communication and dependable delivery'],
+  valuesText: 'Integrity guides our decisions. Safety and quality guide our work. Teamwork keeps people accountable, and trust grows through clear communication and dependable delivery.',
 };
 
 export const ABOUT_CONTENT = {
   introduction: 'Accumax Controls Pvt. Ltd. is a Pune-based engineering, technology and equipment supply company focused on the power sector. We bring together the technical expertise, site execution and sourcing support needed to develop and maintain electrical infrastructure.',
   delivery: 'Our work connects engineering, procurement and construction with substation installation, automation, testing and commissioning. From GIS and AIS substations to E-House solutions, solar projects and EV charging, we consider the equipment, protection systems and site requirements together.',
-  partnership: 'Support continues beyond installation through annual maintenance, system audits and equipment supply. Clear specifications, coordinated project interfaces and safe working practices guide our approach, whether the requirement is a complete project, specialist site support or a defined material package.',
+  partnership: 'Support continues beyond installation through annual maintenance, electrical system audits, power quality assessments and equipment supply. Clear specifications and safe working practices guide our approach, whether you need a complete project, specialist site support or a defined material package.',
   capabilities: [
     {
       title: 'Substations & project execution',
@@ -40,9 +41,9 @@ export const ABOUT_CONTENT = {
       to: '/services/solar-ev-station',
     },
     {
-      title: 'Maintenance & technical support',
+      title: 'Testing, maintenance & support',
       image: FIELD_IMAGES.switchgearPanels,
-      text: 'Annual maintenance for substations and electrical installations, covering equipment reviews, operating conditions, service schedules and system audit requirements.',
+      text: 'Field testing and annual maintenance for substations, switchgear and other industrial electrical installations.',
       to: '/contact?service=Operations%2C%20Maintenance%20%26%20AMC',
     },
     {

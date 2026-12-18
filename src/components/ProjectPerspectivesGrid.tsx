@@ -8,13 +8,14 @@ import { Heading } from './Heading';
 import './project-perspectives-grid.css';
 
 const captions: Record<string, string> = {
-  'epc-projects': 'Power infrastructure, end to end.',
-  'scada-relay-testing': 'Automation, protection and relay testing.',
-  export: 'Substation equipment, delivered worldwide.',
-  'substation-testing-commissioning': 'Testing and commissioning across voltage levels.',
-  'fabrication-civil-work': 'Civil works and structural fabrication.',
-  'gis-erection-supervision': 'GIS installation, supervision and equipment supply.',
-  'solar-ev-station': 'Solar power and EV charging infrastructure.',
+  'epc-projects': 'Design, procurement and construction coordinated through to testing and handover.',
+  'solar-ev-station': 'Ground-mounted solar and EV charging planned around site and power requirements.',
+  'gis-erection-supervision': 'GIS installation, alignment and supervision coordinated with site teams and manufacturers.',
+  'panel-cleaning': 'Panel cleaning planned around equipment suitability, site access and operating conditions.',
+  'substation-testing-commissioning': 'Equipment testing across voltage levels, including protection, control and final commissioning.',
+  'scada-relay-testing': 'Protection settings, relay tests and SCADA checks for coordinated substation operation.',
+  'fabrication-civil-work': 'Structural steel fabrication and civil works supporting electrical installations at site.',
+  export: 'Substation equipment and installation materials supplied against overseas project requirements.',
 };
 
 const photoModifiers: Partial<Record<string, string>> = {
@@ -76,7 +77,7 @@ export function ProjectPerspectivesGrid() {
     </header>
     <div className="service-perspectives-grid" ref={track}>
       {SERVICES.filter(service => service.slug !== 'trading').map(service => {
-        const title = service.slug === 'gis-erection-supervision' ? 'GIS & Trading' : service.title;
+        const title = service.slug === 'gis-erection-supervision' ? 'GIS Erection & Testing' : service.title;
         const isCommissioning = service.slug === 'substation-testing-commissioning';
         return <Link className="service-perspective-card" to={'/services/' + service.slug} key={service.slug}>
           <div className={['service-perspective-photo', photoModifiers[service.slug]].filter(Boolean).join(' ')}>

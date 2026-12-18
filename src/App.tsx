@@ -84,6 +84,7 @@ import {
   INDUSTRIES,
   FEATURED_INDUSTRIES,
   PROJECTS,
+  PROJECT_REGISTER,
   GALLERY,
   GALLERY_CAPTIONS,
   QUALITY_POINTS,
@@ -101,6 +102,16 @@ const PERSPECTIVE_CAPTIONS: Record<string, string> = {
   "solar-ev-station": "Solar power and EV charging infrastructure.",
   trading: "Equipment and materials for your project.",
 };
+const CONTACT_SERVICE_OPTIONS = SERVICE_OPTIONS.map(title => title === 'GIS Erection & Testing' ? 'GIS Erection & Supervision' : title);
+type InsightItem = [string, string];
+const INSIGHT_GROUPS: Array<{ title: string; items: InsightItem[] }> = [
+  { title: 'Electrical EPC', items: [[FIELD_IMAGES.outdoorSubstation, 'Outdoor air-insulated substation'], [FIELD_IMAGES.siteInstallation, 'Crane positioning a prefabricated E-House'], [FIELD_IMAGES.transformerErection, 'Site crew positioning a power transformer']] },
+  { title: 'Live electrical panel cleaning', items: [[FIELD_IMAGES.electricalPanel, 'Before / After — NWK 747 · Panel exterior · Power off'], [FIELD_IMAGES.controlPanels, 'Electrical cabinet documented for a panel cleaning assignment'], [FIELD_IMAGES.switchgearPanels, 'Before / After — NWK 99 OPP · Panel interior · Non-conductive cleaner']] },
+  { title: 'Testing & commissioning', items: [[FIELD_IMAGES.testing, 'Technicians working on electrical protection panels'], [FIELD_IMAGES.outdoorSubstation, 'Outdoor field testing at an electrical substation'], [FIELD_IMAGES.relayTestKit, 'A single engineer demonstrating the OMICRON CPC 100 test kit']] },
+  { title: 'Gas-insulated switchgear', items: [[FIELD_IMAGES.gisHall, 'Gas-insulated switchgear inside a substation hall'], [FIELD_IMAGES.gisAccess, 'Access platform beside gas-insulated switchgear'], [FIELD_IMAGES.gisDetail, 'Gas-insulated switchgear close-up']] },
+  { title: 'Solar & EV infrastructure', items: [[FIELD_IMAGES.solar, 'Ground-mounted solar modules'], [FIELD_IMAGES.ev, 'EV chargers under a solar canopy'], [FIELD_IMAGES.solar, 'Surface and cell detail of ground-mounted solar modules']] },
+  { title: 'People at work', items: [[FIELD_IMAGES.siteTeam, 'Site engineering team at a safety briefing'], [FIELD_IMAGES.teamGroup, 'Accumax Controls team group photo'], [FIELD_IMAGES.team, 'Accumax Controls anniversary group photo']] },
+];
 const Img = ({
   src,
   alt,
@@ -369,7 +380,7 @@ function Footer() {
         </div>
         <div className="footer-bottom">
           <span>
-            © 2026 All Rights Reserved By{" "}
+            {'©'} 2026 All Rights Reserved By{" "}
             <strong>Accumax Controls Private Limited</strong> | Designed By{" "}
             <a href="https://webakoof.com/" target="_blank" rel="noreferrer">
               <strong>Webakoof</strong>
@@ -501,8 +512,8 @@ function Story() {
                 [
                   "From design intent to site execution.",
                   "Protection, control and testing, considered together.",
-                  "Infrastructure designed around the work it must do.",
-                  "Accumax brings engineering, equipment and execution together for the energy sector.",
+                  "Engineered for performance. Built to be trusted.",
+                  "Transforming engineering expertise into future-ready infrastructure.",
                 ][i]
               }
             </p>
@@ -514,36 +525,35 @@ function Story() {
   );
 }
 function ProjectsPage() {
-  const [category, setCategory] = useState('All projects');
-  const categories = ['All projects', ...new Set(PROJECTS.map(project => project.category))];
-  const projects = category === 'All projects' ? PROJECTS : PROJECTS.filter(project => project.category === category);
+  const [query, setQuery] = useState('');
+  const [industry, setIndustry] = useState('All');
+  const [service, setService] = useState('All');
+  const [market, setMarket] = useState('All');
+  const industries = ['All', 'Automotive', 'Cement & Building Materials', 'Chemicals & Process Industries', 'Data Centres & IT', 'Defence & Marine', 'EV Charging & E-Mobility', 'Electrical Equipment Manufacturing', 'Industrial Manufacturing', 'Metro & Rail Infrastructure', 'Oil, Gas & Refineries', 'Power Utilities & Substations', 'Solar & Renewable Energy', 'Steel & Metals'];
+  const services = ['All', 'EPC & Electrical Execution', 'Electrical Testing & Commissioning', 'Exports & Engineered Supply', 'Live Panel Cleaning & NWK', 'O&M & AMC', 'Solar & Renewable Energy', 'Substations, GIS & AIS'];
+  const projects = PROJECT_REGISTER.filter(project => {
+    const text = `${project.name} ${project.industry} ${project.service} ${project.scope}`.toLowerCase();
+    return (!query || text.includes(query.toLowerCase())) && (industry === 'All' || project.industry === industry) && (service === 'All' || project.service === service) && (market === 'All' || project.market === market);
+  });
   return <section className="section projects-page" aria-labelledby="project-portfolio-title">
     <header className="projects-page-heading">
       <span className="eyebrow">PROJECTS</span>
       <Heading as="h1" id="project-portfolio-title">Engineering in action.</Heading>
-      <p>Explore project scopes across substations, protection systems, solar power and EV charging.</p>
+      <p>Browse ACPL&apos;s project experience by industry, service and market. Each entry describes the scope recorded for that assignment.</p>
     </header>
-    <div className="projects-page-filters" role="group" aria-label="Filter projects by category">
-      {categories.map(item => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}><span className="button-label">{item}</span></button>)}
+    <div className="project-register-filters">
+      <label>Search projects<input value={query} onChange={event => setQuery(event.target.value)} placeholder="Project, client or scope" /></label>
+      <label>Industry<select value={industry} onChange={event => setIndustry(event.target.value)}>{industries.map(item => <option key={item}>{item}</option>)}</select></label>
+      <label>Service<select value={service} onChange={event => setService(event.target.value)}>{services.map(item => <option key={item}>{item}</option>)}</select></label>
+      <label>Market<select value={market} onChange={event => setMarket(event.target.value)}><option>All</option><option>Domestic</option><option>International</option></select></label>
     </div>
-    <p className="projects-page-count" role="status" aria-live="polite" aria-atomic="true">{projects.length} project {projects.length === 1 ? 'profile' : 'profiles'}{category === 'All projects' ? '' : ` / ${category}`}</p>
-    <div className="projects-page-grid">
-      {projects.map(project => <article className="projects-page-card" key={project.slug}>
-        <div className="projects-page-image">
-          <Img src={project.image} alt={project.title} />
-          <span>{project.num} / {project.category}</span>
-        </div>
-        <div className="projects-page-copy">
-          <span className="eyebrow">PROJECT SCOPE</span>
-          <Heading as="h2">{project.title}</Heading>
-          <ul>{project.scope.map(scope => <li key={scope}><Check size={15} aria-hidden="true" /><span>{scope}</span></li>)}</ul>
-        </div>
-      </article>)}
-    </div>
+    <p className="projects-page-count" role="status" aria-live="polite" aria-atomic="true">{projects.length} of {PROJECT_REGISTER.length} project records</p>
+    <div className="project-register-table-wrap"><table className="project-register"><caption className="sr-only">ACPL project register</caption><thead><tr><th>No.</th><th>Project or client</th><th>Industry and market</th><th>Service</th><th>ACPL scope</th></tr></thead><tbody>{projects.map(project => <tr key={project.id}><td data-label="No.">{project.id}</td><th scope="row" data-label="Project or client">{project.name}</th><td data-label="Industry and market">{project.industry} / {project.market}</td><td data-label="Service">{project.service}</td><td data-label="ACPL scope">{project.scope}</td></tr>)}</tbody></table></div>
   </section>;
 }
 function FeaturedProjectCards() {
   return (
+    <>
     <div className="project-grid">
       {PROJECTS.slice(0, 6).map((p) => (
         <article className="project-card" key={p.slug}>
@@ -551,14 +561,17 @@ function FeaturedProjectCards() {
             <Img src={p.image} alt={p.title} />
           </div>
           <div className="project-meta">
-            <span>
-              {p.num} / {p.category}
-            </span>
+            <span>{p.featuredLabel ?? `${p.num} / ${p.category}`}</span>
           </div>
           <Heading as="h3">{p.title}</Heading>
+          {p.featuredMeta && <strong className="featured-project-meta">{p.featuredMeta}</strong>}
+          {p.featuredDescription && <p className="featured-project-description">{p.featuredDescription}</p>}
+          <span className="text-link featured-project-link"><span className="button-label">View in project register</span><ArrowUpRight size={16} /></span>
         </article>
       ))}
     </div>
+    <div className="featured-projects-footer"><Link className="button" to="/projects"><span className="button-label">View all projects</span><ArrowUpRight size={18} /></Link></div>
+    </>
   );
 }
 function CounterItem({
@@ -702,7 +715,7 @@ function Industries({ full = false }: { full?: boolean }) {
   const [active, setActive] = useState(-1);
   return (
     <div className="industry-matrix">
-      {INDUSTRIES.slice(0, full ? 16 : 6).map((v, i) => (
+      {INDUSTRIES.slice(0, full ? 17 : 6).map((v, i) => (
         <Link
           key={v.name}
           to={v.slug ? "/industries/" + v.slug : "/contact?industry=" + encodeURIComponent(v.name)}
@@ -748,12 +761,19 @@ function IndustryDetail() {
           <ul className="industry-detail-services">
             {services.map((service) => (
               <li key={service.slug}>
-                <Link to={"/services/" + service.slug}>{service.title}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+                <Link to={"/services/" + service.slug}>{service.slug === 'gis-erection-supervision' ? 'GIS Erection & Supervision' : service.title}<ArrowUpRight size={17} aria-hidden="true" /></Link>
               </li>
             ))}
           </ul>
         </div>
       </section>
+      {industry.typicalScopes && <section className="section industry-detail-scopes" aria-labelledby="industry-scopes-title">
+        <Heading as="h2" id="industry-scopes-title">Typical scopes</Heading>
+        <ul className="capabilities">
+          {industry.typicalScopes.map(scope => <li key={scope}><Check size={17} />{scope}</li>)}
+        </ul>
+        <Link className="text-link site-cta" to="/projects"><span className="button-label">Browse relevant project records </span><ArrowUpRight size={18} /></Link>
+      </section>}
     </>
   );
 }
@@ -893,7 +913,7 @@ function Home() {
       <section className="home-contact section">
         <div className="home-contact-heading">
           <div>
-            <span className="eyebrow">10 / LET&apos;S CONNECT</span>
+            <span className="eyebrow">09 / LET&apos;S CONNECT</span>
             <Heading as="h2" className="section-title">Let&apos;s discuss <em>your next project</em></Heading>
           </div>
         </div>
@@ -905,10 +925,10 @@ function Home() {
                 alt="Site crew working beside gas-insulated switchgear and an access platform"
               />
             </div>
-            <Heading as="h3"><span className="motion-line"><span>Engineering</span></span>{' '}<span className="motion-line"><span>enquiries</span></span></Heading>
-            <p>Planning a new installation or upgrading an existing system? Share your scope, site and schedule.</p>
+            <Heading as="h3"><span className="motion-line"><span>Testing</span></span>{' '}<span className="motion-line"><span>Enquiries</span></span></Heading>
+            <p>Share your testing scope, site location and preferred dates.</p>
             <span className="home-contact-link site-cta"><span className="button-label">
-              Submit your enquiry </span><ArrowRight size={18} />
+              Discuss your project </span><ArrowRight size={18} />
             </span>
           </Link>
           <Link className="home-contact-card" to="/services/export">
@@ -918,12 +938,10 @@ function Home() {
                 alt="Crane lifting a prefabricated electrical enclosure"
               />
             </div>
-            <Heading as="h3"><span className="motion-line"><span>Equipment &amp;</span></span>{' '}<span className="motion-line"><span>export support</span></span></Heading>
-            <p>
-              Send your equipment list, specifications and destination to discuss the right supply scope.
-            </p>
+            <Heading as="h3"><span className="motion-line"><span>Export</span></span>{' '}<span className="motion-line"><span>Enquiries</span></span></Heading>
+            <p>Send your specifications, quantities and destination port.</p>
             <span className="home-contact-link site-cta"><span className="button-label">
-              Explore export services </span><ArrowRight size={18} />
+              Discuss your project </span><ArrowRight size={18} />
             </span>
           </Link>
           <Link className="home-contact-card" to="/contact">
@@ -931,9 +949,9 @@ function Home() {
               <Img src={FIELD_IMAGES.team} alt="Accumax Controls team" />
             </div>
             <Heading as="h3"><span className="motion-line"><span>Let’s work</span></span>{' '}<span className="motion-line"><span>together</span></span></Heading>
-            <p>Bring your project brief. We will help define the engineering, site or supply support you need.</p>
+            <p>Share your material list, delivery location and required date.</p>
             <span className="home-contact-link site-cta"><span className="button-label">
-              Get in touch </span><ArrowRight size={18} />
+              Discuss your project </span><ArrowRight size={18} />
             </span>
           </Link>
         </div>
@@ -1268,6 +1286,7 @@ function ServiceDetail() {
 function Insights() {
   const [filter, setFilter] = useState<'Photos' | 'Videos'>('Photos');
   const [selected, setSelected] = useState<number | null>(null);
+  const galleryItems = INSIGHT_GROUPS.flatMap(group => group.items);
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelected(null);
@@ -1295,17 +1314,14 @@ function Insights() {
             </span></button>
           ))}
         </div>
-        {filter === 'Photos' ? <div className="gallery-grid">
-          {GALLERY.map((s, i) => (
-            <button
-              key={s}
-              onClick={() => setSelected(i)}
-              aria-label={"Enlarge engineering photograph " + (GALLERY.indexOf(s) + 1)}
-            >
-              <Img src={s} alt={GALLERY_CAPTIONS[s] ?? ("Accumax engineering archive " + (GALLERY.indexOf(s) + 1))} />
-              <span className="gallery-photo-overlay" aria-hidden="true"><span><span className="button-label">{GALLERY_CAPTIONS[s] ?? 'Engineering in focus'}</span></span><ArrowUpRight size={22} /></span>
-            </button>
-          ))}
+        {filter === 'Photos' ? <div className="insight-groups">
+          {INSIGHT_GROUPS.map(group => <section className="insight-group" key={group.title} aria-labelledby={`insight-${group.title.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}>
+            <h2 id={`insight-${group.title.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}>{group.title}</h2>
+            <div className="gallery-grid">{group.items.map(([src, caption]) => {
+              const index = galleryItems.findIndex(([item, itemCaption]) => item === src && itemCaption === caption);
+              return <button key={`${group.title}-${caption}`} onClick={() => setSelected(index)} aria-label={`Enlarge engineering photograph: ${caption}`}><Img src={src} alt={caption} /><span className="gallery-photo-overlay" aria-hidden="true"><span><span className="button-label">{caption}</span></span><ArrowUpRight size={22} /></span></button>;
+            })}</div>
+          </section>)}
         </div> : <VideoGallery />}
       </section>
       {selected !== null && (
@@ -1324,8 +1340,8 @@ function Insights() {
             <X />
           </button>
           <Img
-            src={GALLERY[selected]}
-            alt={GALLERY_CAPTIONS[GALLERY[selected]] ?? "Enlarged company archive photograph"}
+            src={galleryItems[selected][0]}
+            alt={galleryItems[selected][1]}
           />
         </div>
       )}
@@ -1476,8 +1492,8 @@ function Contact({ career = false }: { career?: boolean }) {
               <option value="" disabled>
                 Select a service
               </option>
-              {prefilledInterest && !SERVICE_OPTIONS.includes(prefilledInterest) && <option value={prefilledInterest}>{prefilledInterest}</option>}
-              {SERVICE_OPTIONS.map(title => <option key={title}>{title}</option>)}
+              {prefilledInterest && !CONTACT_SERVICE_OPTIONS.includes(prefilledInterest) && <option value={prefilledInterest}>{prefilledInterest}</option>}
+              {CONTACT_SERVICE_OPTIONS.map(title => <option key={title}>{title}</option>)}
             </select>
           </label>
           <label>
@@ -1550,15 +1566,12 @@ function Quality() {
         </Heading>
         <div>
           <p>
-            Accumax's quality commitments include continuous improvement,
-            customer specifications, applicable codes and field quality plans
-            for electrical, firefighting, MEP and instrumentation works.
+            Our Quality Policy starts with understanding customer requirements. We plan the work, use suitable materials and check quality through inspection and testing, from engineering and procurement to handover.
           </p>
           <p>
-            The company promotes safe working conditions, teamwork, employee
-            empowerment and supplier development. Share the standards and EHS
-            requirements applicable to your project when discussing the scope.
+            Our EHS Policy commits us to identifying hazards, assessing risks and putting controls in place before work starts. Every employee has the authority to stop unsafe work when they identify an unacceptable risk. We also prepare for emergencies, prevent pollution and reduce waste.
           </p>
+          <p className="quality-safety-tagline">Think Safe. Work Safe. Return Home Safe.</p>
           <Button to="/contact">Discuss project standards</Button>
         </div>
       </section>
@@ -1761,6 +1774,7 @@ export default function App({ prerendered = false }: { prerendered?: boolean }) 
                 <header className="page-listing-heading">
                   <span className="eyebrow">INDUSTRY SOLUTIONS</span>
                   <Heading as="h1" id="industries-title">Powering different worlds.</Heading>
+                  <p>Explore how ACPL supports electrical projects and operating facilities across industries.</p>
                 </header>
                 <Industries full />
               </section>
@@ -1774,7 +1788,8 @@ export default function App({ prerendered = false }: { prerendered?: boolean }) 
               <section className="section page-listing" aria-labelledby="projects-title">
                 <header className="page-listing-heading">
                   <span className="eyebrow">FEATURED WORKS</span>
-                  <Heading as="h1" id="projects-title">The shape of possibility.</Heading>
+                  <Heading as="h1" id="projects-title">Featured Works</Heading>
+                  <p>Six major completed works across power infrastructure, industry, clean energy and mobility.</p>
                 </header>
                 <FeaturedProjectCards />
               </section>

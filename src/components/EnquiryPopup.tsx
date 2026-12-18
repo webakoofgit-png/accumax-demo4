@@ -1,11 +1,10 @@
 import { Heading } from './Heading';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
-import { SERVICE_OPTIONS } from '../data';
+import { COMPANY, SERVICE_OPTIONS } from '../data';
 import { useWeb3Form } from '../forms/useWeb3Form';
 import { PhoneInput } from '../forms/PhoneInput';
 import projectPhoto from '../assets/Industrial Substation at Sunset.png';
-import companyLogo from '../assets/images/logo.png';
 import './enquiry-popup.css';
 
 const EnquiryContext = createContext<(service?: string) => void>(() => {});
@@ -69,12 +68,12 @@ export function EnquiryPopup({ children }: { children: ReactNode }) {
     } }}>
     <div className="enquiry-popup-shell">
     <div className="enquiry-popup-header">
-      <img src={companyLogo} alt="Accumax Controls Private Limited"/>
+      <img src={COMPANY.logo} alt={COMPANY.name} />
       <button type="button" className="enquiry-popup-header-close" aria-label="Close enquiry form" onClick={() => dialog.current?.close()}><X size={20}/></button>
     </div>
     <aside className="enquiry-popup-visual" aria-label="Accumax engineering">
       <img src={projectPhoto} alt="" loading="lazy"/>
-      <div className="enquiry-popup-brand"><img src={companyLogo} alt="Accumax Controls Private Limited"/></div>
+      <div className="enquiry-popup-brand"><img src={COMPANY.logo} alt={COMPANY.name} /></div>
       <div className="enquiry-popup-visual-copy"><Heading as="h3">Your vision.<br/><em>Our expertise.</em></Heading></div>
     </aside>
     <div className="enquiry-popup-content">

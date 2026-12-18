@@ -1,11 +1,22 @@
 /* Dedicated project portfolio; the homepage process keeps its approved layout. */
 #main[data-route="/projects"],
 #main[data-route="/featured-works"] { padding-top: 76px; }
+#main[data-route="/featured-works"] .page-listing-heading { max-width: 760px; }
+#main[data-route="/featured-works"] .page-listing-heading p { max-width: 620px; margin: 18px 0 0; }
 @media (min-width: 1001px) {
   #main[data-route="/featured-works"] .project-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+#main[data-route="/featured-works"] .project-card { display: flex; flex-direction: column; }
+#main[data-route="/featured-works"] .featured-project-meta {
+  display: block; margin-top: 12px; font-size: 16px; line-height: 1.45; color: #242522;
+}
+#main[data-route="/featured-works"] .featured-project-description {
+  margin: 12px 0 0; font-size: 14px; line-height: 1.7; color: #687066;
+}
+#main[data-route="/featured-works"] .featured-project-link { margin-top: auto; padding-top: 18px; font-size: 12px; }
+#main[data-route="/featured-works"] .featured-projects-footer { display: flex; justify-content: center; margin-top: 48px; }
 #main .projects-page.section { padding-top: 28px; }
 .projects-page-heading { max-width: 850px;margin-bottom: 28px; }
 .projects-page-heading h1 {
@@ -22,6 +33,19 @@
 .projects-page-filters button:is(:hover, [aria-pressed=true]) {
   border-color: var(--brand);background: var(--brand);color: #fff;
 }
+#root .project-register-filters { display: grid; grid-template-columns: minmax(220px, 1.5fr) repeat(3, minmax(170px, 1fr)); gap: 18px; margin: 34px 0 20px; }
+#root .project-register-filters label { margin: 0; gap: 8px; font-size: 12px; font-weight: 600; color: #242522; }
+#root .project-register-filters input,
+#root .project-register-filters select { padding: 12px; border: 1px solid var(--line); background: #fff; border-radius: 4px; font-size: 14px; }
+.project-register-table-wrap { overflow-x: auto; border-top: 1px solid var(--line); }
+.project-register { width: 100%; border-collapse: collapse; min-width: 980px; font-size: 13px; }
+.project-register th, .project-register td { padding: 16px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; line-height: 1.55; }
+.project-register thead th { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: #687066; background: #f0efe9; }
+.project-register tbody th { font-weight: 600; min-width: 220px; }
+.project-register tbody td:nth-child(3) { min-width: 190px; }
+.project-register tbody td:nth-child(4) { min-width: 220px; }
+.project-register tbody tr:hover { background: #fff; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 #root #main .projects-page-count { font-size: 13px;color: #687066;margin: 20px 0; }
 .projects-page-grid { display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: 24px; }
 .projects-page-card {
@@ -71,6 +95,13 @@
   .projects-page-filters button { padding: 10px 14px;font-size: 13px; }
   .projects-page-copy { padding: 20px; }
   .projects-page-copy h2 { font-size: 24px; }
+  #root .project-register-filters { grid-template-columns: 1fr; gap: 12px; }
+  .project-register { min-width: 0; font-size: 13px; }
+  .project-register thead { display: none; }
+  .project-register, .project-register tbody, .project-register tr, .project-register td, .project-register th { display: block; width: 100%; }
+  .project-register tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .project-register td, .project-register tbody th { min-width: 0; padding: 4px 0 4px 118px; border: 0; position: relative; }
+  .project-register td::before, .project-register tbody th::before { content: attr(data-label); position: absolute; left: 0; top: 4px; width: 105px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #687066; }
 }
 @media (prefers-reduced-motion: reduce) {
   .projects-page-filters button { transition: none; }

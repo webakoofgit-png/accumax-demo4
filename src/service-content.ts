@@ -82,7 +82,7 @@ const services: Service[] = [
     enquiryItems: ['Site location and available drawings', 'Fabrication quantities and material specifications', 'Civil scope and electrical layout', 'Site access, sequence and target schedule'],
   },
   {
-    slug: 'gis-erection-supervision', num: '06', title: 'GIS Erection & Supervision', image: FIELD_IMAGES.gisHall,
+    slug: 'gis-erection-supervision', num: '06', title: 'GIS Erection & Testing', image: FIELD_IMAGES.gisHall,
     headline: 'Precision at every installation interface.',
     short: 'Specialist supervision for GIS assembly, gas handling, electrical connections, testing and handover.',
     intro: 'Gas-insulated substations combine high-voltage equipment in a compact footprint. Accumax supports GIS erection and supervision, connecting installation checks with testing, protection and automation interfaces.',

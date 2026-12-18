@@ -3,11 +3,11 @@ import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransf
 import './company-stats.css';
 
 const stats = [
-  { value: 501, suffix: '+', label: 'Projects Done' },
-  { value: 1381, suffix: '+', label: 'Happy Clients' },
-  { value: 100, suffix: '%', label: 'Inhouse Testing Team' },
-  { value: 61, suffix: '+', label: 'Testing Kits' },
-  { value: 11, suffix: '+', label: 'Awards Won' },
+  { value: 70, suffix: '', label: 'Project records' },
+  { value: 64, suffix: '', label: 'Domestic records' },
+  { value: 6, suffix: '', label: 'International records' },
+  { value: 13, suffix: '', label: 'Industry segments' },
+  { value: 7, suffix: '', label: 'Service categories' },
 ];
 
 function Stat({ value: total, suffix, label }: typeof stats[number]) {
