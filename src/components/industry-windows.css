@@ -91,7 +91,7 @@
 .home-page .industry-windows .iw-selector button[aria-selected=true] .iw-tab-index{background:transparent;color:#83877b}
 .industry-windows .iw-tab-copy{flex:1;min-width:0;padding-left:0}
 .iw-option{position:relative}
-.iw-option-link{position:absolute;inset-block:0;inset-inline-end:0;width:44px;display:flex;align-items:center;justify-content:flex-end;color:#242522}
+.iw-option-link{position:absolute;inset-block:0;inset-inline-end:0;width:auto;display:flex;align-items:center;justify-content:flex-end;gap:8px;color:#242522;font-size:10px;letter-spacing:.08em}
 .iw-option-link svg{transition:transform .3s,color .3s}
 .iw-option button[aria-selected=true]+.iw-option-link svg,
 .iw-option-link:is(:hover,:focus-visible) svg{transform:rotate(15deg);color:var(--brand,#a81800)}

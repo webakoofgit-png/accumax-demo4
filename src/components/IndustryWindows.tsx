@@ -160,7 +160,7 @@ export function IndustryWindows() {
         root.current?.querySelector<HTMLButtonElement>(`#industry-selector-${next}`)?.focus({ preventScroll: true });
         void choose(next);
       }}><span className="iw-tab-index" aria-hidden="true"><span className="button-label">{String(index + 1).padStart(2, '0')}</span></span><span className="iw-tab-copy"><span><span className="button-label">{item.name}</span></span></span></button>
-      <Link className="iw-option-link" to={'/industries/' + item.slug} aria-label={`Explore ${item.name}`}><ArrowUpRight size={20} aria-hidden="true" /></Link>
+      <Link className="iw-option-link" to={'/industries/' + item.slug} aria-label={`Explore ${item.name}`}><span className="button-label">Explore {item.name}</span><ArrowUpRight size={20} aria-hidden="true" /></Link>
     </div>)}</div>
     <div className="iw-details"><Link className="iw-cta site-cta" to={industryEnquiry(industry.name)}><span className="button-label">Discuss your project </span><ArrowUpRight size={20}/></Link></div>
     </div>

@@ -19,25 +19,25 @@ export const ABOUT_CONTENT = {
     {
       title: 'Substations & project execution',
       image: FIELD_IMAGES.outdoorSubstation,
-      text: 'GIS and AIS substations, E-House solutions and EPC coordination, with civil works, steel fabrication, electrical installation and GIS supervision.',
+      text: 'GIS and AIS substations, E-Houses and coordinated EPC delivery for electrical and civil infrastructure.',
       to: '/services/epc-projects',
     },
     {
       title: 'Automation & protection',
       image: FIELD_IMAGES.controlPanels,
-      text: 'SCADA and substation automation connect monitoring and control, supported by relay programming, protection settings and system audits.',
+      text: 'SCADA, relay programming and protection settings for monitoring and control across electrical networks.',
       to: '/services/scada-relay-testing',
     },
     {
       title: 'Testing & commissioning',
       image: FIELD_IMAGES.testing,
-      text: 'Testing and commissioning for substation equipment, automation and E-House systems, including primary injection, secondary injection and end-to-end relay testing.',
+      text: 'Substation equipment tests, injection testing and end-to-end checks for protection and control systems.',
       to: '/services/substation-testing-commissioning',
     },
     {
       title: 'Solar & EV infrastructure',
       image: FIELD_IMAGES.ev,
-      text: 'Solar generation and EV charging planned around site requirements, with inverter systems, storage, charging loads and grid interfaces considered together.',
+      text: 'Ground-mounted solar EPC and EV charging, planned around site conditions and electrical requirements.',
       to: '/services/solar-ev-station',
     },
     {
@@ -49,7 +49,7 @@ export const ABOUT_CONTENT = {
     {
       title: 'Equipment supply & exports',
       image: FIELD_IMAGES.transformer,
-      text: 'Import, export and trading of electrical equipment, testing kits, panels, cables and accessories, plus tools, safety equipment, construction materials and FRP products.',
+      text: 'Equipment, panels, cables and accessories supplied for domestic and overseas electrical infrastructure projects.',
       to: '/services/export',
     },
   ],
