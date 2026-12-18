@@ -13,7 +13,8 @@
   display: block; margin-top: 12px; font-size: 16px; line-height: 1.45; color: #242522;
 }
 #main[data-route="/featured-works"] .featured-project-description {
-  margin: 12px 0 0; font-size: 14px; line-height: 1.7; color: #687066;
+  margin: 12px 0 0; font-family: inherit; font-size: 16px; line-height: 1.8; color: #687066;
+  text-align: left !important; text-align-last: left;
 }
 #main[data-route="/featured-works"] .featured-project-link { margin-top: auto; padding-top: 18px; font-size: 12px; }
 #main[data-route="/featured-works"] .featured-projects-footer { display: flex; justify-content: center; margin-top: 48px; }
