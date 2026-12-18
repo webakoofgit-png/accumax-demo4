@@ -49,7 +49,7 @@ export type Service = {
 };
 
 export const SERVICES: Service[] = SERVICE_CONTENT;
-export const SERVICE_OPTIONS = SERVICES.map(service => service.title);
+export const SERVICE_OPTIONS = SERVICES.map(service => service.title === 'GIS Erection & Testing' ? 'GIS Erection & Supervision' : service.title);
 
 export type Industry = {
   slug?: string;

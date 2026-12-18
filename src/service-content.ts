@@ -20,7 +20,7 @@ const services: Service[] = [
     slug: 'panel-cleaning', num: '09', title: 'Live Electrical Panel Cleaning', image: FIELD_IMAGES.switchgearPanels,
     headline: 'Plan panel care around your installation.',
     short: 'Discuss electrical panel cleaning, equipment suitability and site requirements with our team.',
-    intro: 'Share your panel details and operating conditions so the team can review the cleaning scope, access and maintenance requirements. The method and work schedule are agreed around the equipment and site conditions.',
+    intro: 'Share your panel details and operating conditions so we can review equipment suitability, access and maintenance needs. We offer planned offline cleaning and consider live cleaning where the equipment, site conditions and required authorisations support it.',
     capabilities: ['Panel and equipment scope review', 'Site access and operating-condition review', 'Cleaning method and equipment suitability discussion', 'Maintenance and work scheduling coordination'],
     details: [
       { title: 'Start with the equipment', text: 'Tell us the panel type, quantity, condition and installation environment. These details help the team understand the cleaning requirement.' },
@@ -98,14 +98,14 @@ const services: Service[] = [
     slug: 'solar-ev-station', num: '07', title: 'Solar & EV Station', image: FIELD_IMAGES.solar,
     headline: 'Connect cleaner power with everyday mobility.',
     short: 'Plan solar generation and EV charging around your site, available power and energy needs.',
-    intro: 'Make solar and EV charging part of one electrical plan. Accumax brings experience from work across India to renewable generation and charging infrastructure, with system options considered around the site requirement.',
-    capabilities: ['Solar photovoltaic generation systems', 'Inverter and electrical conversion systems', 'EV charging infrastructure', 'Battery storage integration options', 'Smart charging and load management', 'Grid connection and net-metering considerations'],
+    intro: 'Accumax supports ground-mounted solar EPC and EV charging infrastructure. We plan each scope around the site, available electrical capacity and connection requirements.',
+    capabilities: ['Ground-mounted solar PV systems', 'Inverter and electrical conversion systems', 'EV charging infrastructure', 'Site capacity and electrical infrastructure planning', 'Smart charging and load management', 'Grid connection and utility requirements'],
     details: [
-      { title: 'Start with how the site uses energy', text: 'Available installation space, electricity demand and vehicle usage help shape the system. Solar generation and charging loads need to be considered together.' },
-      { title: 'Choose options around the application', text: 'Storage, charging management and grid interfaces depend on the operating need. Net-metering eligibility and connection requirements need to be reviewed for the project location.' },
+      { title: 'Start with how the site uses energy', text: 'For solar, land, plant capacity and grid connection shape the scope. For EV charging, available electrical capacity, charger locations and vehicle usage guide the design.' },
+      { title: 'Choose options around the application', text: 'Grid connection requirements depend on the project location. EV charging options depend on the available electrical capacity and how vehicles will use the site.' },
     ],
     applications: 'Industrial premises, commercial sites, institutional campuses and EV charging locations.',
-    enquiryItems: ['Site location and available installation area', 'Electricity demand and available sanctioned load', 'Vehicle types, charger count and usage pattern', 'Solar, storage and grid-connection requirements'],
+    enquiryItems: ['Site location and available installation area', 'Electricity demand and available sanctioned load', 'Vehicle types, charger count and usage pattern', 'Solar capacity or charging requirement and connection details'],
   },
   {
     slug: 'trading', num: '08', title: 'Trading', image: FIELD_IMAGES.controlPanels,

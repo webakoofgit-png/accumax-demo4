@@ -3,10 +3,10 @@ import { expect, test } from '@playwright/test';
 const services = [
   ['epc-projects', 'EPC Projects'],
   ['scada-relay-testing', 'SCADA & Relay Testing'],
-  ['export', 'Export'],
+  ['export', 'Exports'],
   ['substation-testing-commissioning', 'Substation Testing & Commissioning'],
   ['fabrication-civil-work', 'Fabrication & Civil Work'],
-  ['gis-erection-supervision', 'GIS Erection & Supervision'],
+  ['gis-erection-supervision', 'GIS Erection & Testing'],
   ['solar-ev-station', 'Solar & EV Station'],
   ['trading', 'Trading'],
 ];

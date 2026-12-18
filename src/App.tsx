@@ -687,7 +687,7 @@ function ProjectsSection() {
         onPointerDown={() => { resumeAt.current = Date.now() + 6500; }}
         onPointerUp={() => { resumeAt.current = Date.now() + 6500; }}
         onPointerCancel={() => { resumeAt.current = Date.now() + 6500; }}>
-        {SERVICES.filter(service => service.slug !== 'trading').map(service => service.slug === 'gis-erection-supervision' ? { ...service, title: 'GIS & Trading' } : service).map((s) => (
+        {SERVICES.filter(service => service.slug !== 'trading').map(service => service.slug === 'gis-erection-supervision' ? { ...service, title: 'GIS Erection & Testing' } : service).map((s) => (
           <Link
             className="perspective-service-card"
             key={s.slug}

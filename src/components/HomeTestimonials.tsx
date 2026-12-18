@@ -15,11 +15,6 @@ const testimonials = [
     name: 'Our Customer',
     role: '',
   },
-  {
-    quote: 'Excellent service and really quick delivery.',
-    name: 'Our Customer',
-    role: '',
-  },
 ];
 
 export function HomeTestimonials() {

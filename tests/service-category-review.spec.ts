@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const categories = ['EPC', 'Panel Cleaning', 'Substation', 'Relay', 'Exports', 'Fabrication', 'Solar & EV', 'GIS & Trading'];
+const categories = ['EPC', 'Live Electrical & Control Panel Cleaning', 'Substation – GIS / AIS', 'Relay', 'Exports', 'Fabrication', 'Solar & EV', 'Trading'];
 
 for (const width of [390, 1440]) {
   test('categories and Panel Cleaning enquiry work at ' + width + 'px', async ({ page }) => {
@@ -12,11 +12,11 @@ for (const width of [390, 1440]) {
     await expect(page.locator('.site-preloader')).toHaveCount(0);
     await expect(page.locator('.service-list > div > a:first-child h3')).toHaveText(categories);
     await expect(page.getByRole('link', { name: /Explore Trading/ }).first()).toHaveAttribute('href', '/services/trading');
-    const trigger = page.getByRole('button', { name: 'Enquire about Panel Cleaning', exact: true });
+    const trigger = page.getByRole('button', { name: 'Enquire about Live Electrical & Control Panel Cleaning', exact: true });
     await trigger.click();
-    const popup = page.getByRole('dialog', { name: /Panel Cleaning enquiry/ });
+    const popup = page.getByRole('dialog', { name: /Live Electrical & Control Panel Cleaning enquiry/ });
     await expect(popup).toBeVisible();
-    await expect(popup.getByLabel('Interested in')).toHaveValue('Panel Cleaning');
+    await expect(popup.getByLabel('Interested in')).toHaveValue('Live Electrical & Control Panel Cleaning');
     await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
     expect(await popup.locator('form').evaluate((form: HTMLFormElement) => form.checkValidity())).toBeFalsy();
     await popup.getByLabel('Full name').fill('Panel enquiry');
@@ -32,10 +32,10 @@ for (const width of [390, 1440]) {
     await trigger.click();
     await expect(popup).toBeVisible();
     await popup.getByRole('button', { name: 'Close enquiry form', exact: true }).click();
-    await page.getByRole('link', { name: /02 Panel Cleaning/ }).click();
+    await page.getByRole('link', { name: /02 Live Electrical & Control Panel Cleaning/ }).click();
     await expect(page).toHaveURL(/services\/panel-cleaning$/);
     await expect(page.getByRole('heading', { level: 2, name: 'Plan panel care around your installation.' })).toBeVisible();
-    await page.getByRole('button', { name: 'Enquire about Panel Cleaning', exact: true }).first().click();
+    await page.getByRole('button', { name: 'Enquire about Live Electrical & Control Panel Cleaning', exact: true }).first().click();
     await expect(popup).toBeVisible();
     await page.keyboard.press('Escape');
     await page.goto('/');
