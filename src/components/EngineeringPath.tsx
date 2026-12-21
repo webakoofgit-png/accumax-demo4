@@ -6,15 +6,14 @@ import { useReadyImageSelection } from '../motion/useReadyImageSelection';
 import { useSwipeNavigation } from '../motion/useSwipeNavigation';
 import gsap from 'gsap';
 import './engineering-path.css';
-export const ENGINEERING_STAGE_IMAGES = [
-  new URL('../assets/placements/Desktop/01-Home/v8-stage-understand-desktop-1600.webp', import.meta.url).href,
-  new URL('../assets/placements/Desktop/01-Home/ram-stage-plan-desktop-1920.webp', import.meta.url).href,
-  new URL('../assets/placements/Desktop/01-Home/ram-stage-engineer-desktop-1600.webp', import.meta.url).href,
-  new URL('../assets/placements/Desktop/01-Home/v8-stage-execute-desktop-1600.webp', import.meta.url).href,
-  new URL('../assets/placements/Desktop/01-Home/v8-stage-test-desktop-1536.webp', import.meta.url).href,
-  new URL('../assets/placements/Desktop/01-Home/ram-stage-deliver-desktop-1600.webp', import.meta.url).href,
-  new URL('../assets/placements/Desktop/01-Home/ram-stage-connections-desktop-1348.webp', import.meta.url).href,
-] as const;
+import stageUnderstand from '../assets/placements/Desktop/01-Home/v8-stage-understand-desktop-1600.webp';
+import stagePlan from '../assets/placements/Desktop/01-Home/ram-stage-plan-desktop-1920.webp';
+import stageEngineer from '../assets/placements/Desktop/01-Home/ram-stage-engineer-desktop-1600.webp';
+import stageExecute from '../assets/placements/Desktop/01-Home/v8-stage-execute-desktop-1600.webp';
+import stageTest from '../assets/placements/Desktop/01-Home/v8-stage-test-desktop-1536.webp';
+import stageDeliver from '../assets/placements/Desktop/01-Home/ram-stage-deliver-desktop-1600.webp';
+import stageConnections from '../assets/placements/Desktop/01-Home/ram-stage-connections-desktop-1348.webp';
+export const ENGINEERING_STAGE_IMAGES = [stageUnderstand, stagePlan, stageEngineer, stageExecute, stageTest, stageDeliver, stageConnections] as const;
 const stageBackground = (index: number) => `linear-gradient(90deg,#0b172bd9,#0b172b73 65%,#0b172b40),url("${ENGINEERING_STAGE_IMAGES[index]}")`;
 
 export const ENGINEERING_STAGES = [
