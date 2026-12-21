@@ -17,3 +17,11 @@
 }
 #root #engineering-path .ke-stage-tiles button[aria-pressed=true] .ke-tile-number{color:#fff}
 @media(prefers-reduced-motion:reduce){#root #engineering-path .ke-stage-tiles button{transition:none}}
+
+#root #engineering-path .ke-stage-tiles button,
+#root #engineering-path .ke-stage-tiles button[aria-pressed=true],
+#root #engineering-path .ke-stage-tiles button:hover{
+  background-image:linear-gradient(180deg,#07131e55,#07131edb),var(--step-thumbnail)!important;
+  background-size:cover!important;
+  background-position:center!important;
+}
