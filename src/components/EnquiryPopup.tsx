@@ -4,7 +4,7 @@ import { ArrowUpRight, X } from 'lucide-react';
 import { COMPANY, SERVICE_OPTIONS } from '../data';
 import { useWeb3Form } from '../forms/useWeb3Form';
 import { PhoneInput } from '../forms/PhoneInput';
-import projectPhoto from '../assets/Industrial Substation at Sunset.png';
+import projectPhoto from '../assets/placements/Shared/07-Brand-and-Logos/Industrial Substation at Sunset-BZa9D9IP-1672.webp';
 import './enquiry-popup.css';
 
 const EnquiryContext = createContext<(service?: string) => void>(() => {});

@@ -1,4 +1,10 @@
 import { FIELD_IMAGES } from './field-images';
+import aboutSubstations from './assets/placements/Shared/01-Home/ais-substation-original-CwUy3f8R-1920.webp';
+import aboutProtection from './assets/placements/Desktop/02-About/ram-about-protection-desktop-698.webp';
+import aboutCommissioning from './assets/placements/Desktop/02-About/ram-about-commissioning-desktop-698.webp';
+import aboutSolar from './assets/placements/Shared/02-About/v5-about-solar-1536.webp';
+import aboutMaintenance from './assets/placements/Shared/02-About/v5-about-maintenance-1536.webp';
+import aboutSupply from './assets/placements/Desktop/02-About/ram-about-supply-desktop-349.webp';
 
 /** Editorial summaries of accumaxcontrols.com and its Vision Mission Values PDF. */
 export const COMPANY_PROFILE = {
@@ -18,37 +24,37 @@ export const ABOUT_CONTENT = {
   capabilities: [
     {
       title: 'Substations & project execution',
-      image: FIELD_IMAGES.outdoorSubstation,
+      image: aboutSubstations,
       text: 'GIS and AIS substations, E-Houses and coordinated EPC delivery for electrical and civil infrastructure.',
       to: '/services/epc-projects',
     },
     {
       title: 'Automation & protection',
-      image: FIELD_IMAGES.controlPanels,
+      image: aboutProtection,
       text: 'SCADA, relay programming and protection settings for monitoring and control across electrical networks.',
       to: '/services/scada-relay-testing',
     },
     {
       title: 'Testing & commissioning',
-      image: FIELD_IMAGES.testing,
+      image: aboutCommissioning,
       text: 'Substation equipment tests, injection testing and end-to-end checks for protection and control systems.',
       to: '/services/substation-testing-commissioning',
     },
     {
       title: 'Solar & EV infrastructure',
-      image: FIELD_IMAGES.ev,
+      image: aboutSolar,
       text: 'Ground-mounted solar EPC and EV charging, planned around site conditions and electrical requirements.',
       to: '/services/solar-ev-station',
     },
     {
       title: 'Testing, maintenance & support',
-      image: FIELD_IMAGES.switchgearPanels,
+      image: aboutMaintenance,
       text: 'Field testing and annual maintenance for substations, switchgear and other industrial electrical installations.',
       to: '/contact?service=Operations%2C%20Maintenance%20%26%20AMC',
     },
     {
       title: 'Equipment supply & exports',
-      image: FIELD_IMAGES.transformer,
+      image: aboutSupply,
       text: 'Equipment, panels, cables and accessories supplied for domestic and overseas electrical infrastructure projects.',
       to: '/services/export',
     },

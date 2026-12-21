@@ -17,9 +17,9 @@
 .gallery-heading{margin-bottom:28px}
 .gallery-heading>.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em}
 .gallery-heading h1{font-family:'Manrope',Arial,sans-serif;font-size:clamp(36px,4.2vw,60px);font-weight:600;line-height:1.1;letter-spacing:-.055em;margin:18px 0 0}
-#main .gallery-grid>button{overflow:hidden;border:1px solid #e2e4db;border-radius:10px;background:#fff;box-shadow:0 4px 18px #24252206;transition:border-color .25s,box-shadow .25s}
+#main .gallery-grid>button{overflow:hidden;border:0;border-radius:0;background:none;box-shadow:none}
 #main .gallery-grid img{display:block;object-fit:cover}
-#main .gallery-grid>button:is(:hover,:focus-visible){border-color:#b8bfad;box-shadow:0 8px 24px #24252210}
+#main .gallery-grid>button:is(:hover,:focus-visible){border-color:transparent;box-shadow:none}
 #main .gallery-grid>button:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
 .gallery-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:48px;max-width:1100px;margin-inline:auto}
 .gallery-video-grid video{display:block;width:100%;aspect-ratio:16/9;max-height:520px;object-fit:cover;border:1px solid #dedbd4;border-radius:10px;background:#111}
@@ -70,6 +70,8 @@
 .service-overview{row-gap:32px}
 .service-explore-more>.eyebrow{margin-bottom:24px}
 .service-preview>p{max-width:none;width:100%;margin:12px 0 0}
+.service-preview>div>picture,.service-mobile>picture{display:block;width:100%}
+.service-mobile>picture img{height:230px;width:100%;margin-bottom:15px}
 #root #main .service-list h3{--heading-primary:#242522;--heading-muted:#242522;color:#242522}
 @media(min-width:641px){.service-overview-intro{padding-top:40px}}
 .service-overview .service-scope-heading{margin-top:0}
@@ -333,11 +335,11 @@ dialog.enquiry-popup { border-radius:18px;background:#fafbf8;border-color:#e1e5d
   .enquiry-popup .enquiry-popup-brand {
     position:absolute;left:50%;top:32px;transform:translateX(-50%);
     display:flex;align-items:center;justify-content:center;
-    width:min(240px,calc(100% - 48px));max-width:none;
-    padding:18px 22px;border-radius:0;background:transparent;
+    width:max-content;max-width:calc(100% - 48px);
+    padding:10px 16px;border-radius:6px;background:#fff;
     box-shadow:none;
   }
-  .enquiry-popup .enquiry-popup-brand img { width:196px;height:auto;object-fit:contain; }
+  .enquiry-popup .enquiry-popup-brand img { width:166px;max-width:100%;height:auto;object-fit:contain; }
   .enquiry-popup .enquiry-popup-visual-copy { margin:0; }
   .enquiry-popup .enquiry-popup-content { padding-top:54px; }
   .enquiry-popup .enquiry-popup-close { position:absolute;top:14px;right:14px;float:none;margin:0; }
@@ -401,4 +403,13 @@ footer .footer-tagline-connection{display:block}
 footer .footer-grid .footer-logo-map {
   display:block;width:100%;max-width:360px;height:200px;
   margin:20px 0 0;border:1px solid #dcded4;border-radius:10px;
+}
+
+@media(min-width:1200px){
+  #main .industry-matrix>a{height:138px;min-height:138px;box-sizing:border-box;padding:22px 0}
+  #main .industry-matrix>a>p{max-width:591px;line-height:1.45}
+  #main .industry-matrix>a>img{right:56px;width:240px;height:145px}
+}
+@media(min-width:1600px){
+  #main .industry-matrix>a{grid-template-columns:55px 399px minmax(0,1fr) 25px;gap:36px}
 }

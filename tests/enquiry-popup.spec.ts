@@ -9,6 +9,9 @@ for (const width of [390, 1440]) {
     const popup = page.getByRole('dialog', { name: /Project enquiry/ });
     await expect(popup).not.toBeVisible();
     await expect(popup).toBeVisible({ timeout: 15000 });
+    const popupLogo = popup.locator('.enquiry-popup-header img:visible, .enquiry-popup-brand img:visible');
+    const headerLogo = await page.locator('header.header > a:first-child img').getAttribute('src');
+    await expect(popupLogo).toHaveAttribute('src', headerLogo!);
     const projectPhoto = popup.locator('.enquiry-popup-visual > img');
     await expect(projectPhoto).toBeVisible();
     await expect.poll(() => projectPhoto.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);

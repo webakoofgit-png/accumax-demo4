@@ -4,8 +4,8 @@
 #main .service-perspectives>.section-heading{border-bottom:0;padding-bottom:0}
 #main .service-perspectives>.section-heading::before,
 #main .service-perspectives>.section-heading::after{display:none}
-#main .home-page .service-perspectives-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row;gap:24px 16px;width:100%;min-width:0}
-#main .service-perspective-card{display:flex;flex-direction:column;position:relative;min-width:0;width:100%;height:auto;overflow:hidden;color:#242522;background:#e5e7d8;text-decoration:none}
+#main .home-page .service-perspectives-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 16px;width:100%;min-width:0}
+#main .service-perspective-card{display:flex;flex:0 0 calc((100% - 48px)/4);flex-direction:column;position:relative;min-width:0;width:100%;height:auto;overflow:hidden;color:#242522;background:#e5e7d8;text-decoration:none}
 #main .service-perspective-card:nth-child(4n+2){background:#e2e6ed}
 #main .service-perspective-card:nth-child(4n+3){background:#e7d8c5}
 #main .service-perspective-card:nth-child(4n+4){background:#d3e3df}
@@ -16,7 +16,7 @@
 #main .service-perspective-photo--fabrication>img{object-position:90% center;transform-origin:right center}
 #main .service-perspective-photo--solar>img{object-position:62% center;transform-origin:62% center}
 #main .service-perspective-arrow{position:absolute;z-index:2;top:16px;right:16px;display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff80;border-radius:50%;color:#fff;background:#10232c73;transition:background .25s}
-#main .service-perspective-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 20px;background:linear-gradient(180deg,#f59b001f 0%,#ed642599 42%,#a81800f5 100%);color:#fff;opacity:0;transition:opacity .3s}
+#main .service-perspective-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px 20px;background:linear-gradient(180deg,#f59b001f 0%,#ed642599 42%,#a81800f5 100%);color:#fff;opacity:0;transition:opacity .3s;text-align:center}
 #main .service-perspective-overlay>:is(strong,p){position:relative;z-index:1}
 #main .service-perspective-photo--fabrication .service-perspective-overlay{background:linear-gradient(180deg,transparent 30%,#70220955 56%,#7b250ced 100%)}
 #main .service-perspective-overlay>strong{font-family:'Manrope',Arial,sans-serif;font-size:clamp(20px,1.8vw,28px);font-weight:600;line-height:1.2;letter-spacing:-.04em}
@@ -24,20 +24,20 @@
 #main .service-perspective-card:is(:hover,:focus-visible) .service-perspective-photo:not(.service-perspective-photo--contain)>img{transform:scale(1.04)}
 #main .service-perspective-card:is(:hover,:focus-visible) .service-perspective-overlay{opacity:1}
 #main .service-perspective-card:focus-visible{outline:3px solid var(--brand);outline-offset:4px}
-#main .service-perspective-caption{position:relative;flex:1;padding:22px 20px 24px;min-width:0}
+#main .service-perspective-caption{position:relative;flex:1;padding:22px 20px 24px;min-width:0;text-align:center}
 #main .service-perspective-caption>h3{font-size:clamp(21px,1.7vw,27px);line-height:1.25;letter-spacing:-.045em}
 #root #main .service-perspective-caption>p{font-size:14px;line-height:1.7;margin:12px 0 0;color:#536267}
 .service-perspectives-bottom{display:flex;justify-content:center;margin-top:28px}
-@media(max-width:1000px){#main .home-page .service-perspectives-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
+@media(max-width:1000px){#main .home-page .service-perspectives-grid{gap:24px 16px}#main .service-perspective-card{flex-basis:calc((100% - 16px)/2)}}
 /* Mobile cards show a preview of the next card and swipe into place. */
 @media(max-width:640px){
   #main .home-page .service-perspectives-grid{
-    grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;
+    display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;
     grid-template-rows:auto;gap:12px;overflow-x:auto;overflow-y:hidden;
     padding:4px 0 14px;scroll-snap-type:x mandatory;scroll-padding-inline:0;
     overscroll-behavior-x:contain;scrollbar-width:thin;
   }
-  #main .service-perspective-card{scroll-snap-align:start;scroll-snap-stop:always}
+  #main .service-perspective-card{flex:none;scroll-snap-align:start;scroll-snap-stop:always}
   #main .service-perspective-photo{aspect-ratio:1.05/1;flex-shrink:0}
   #main .service-perspective-caption{padding:16px 14px 20px}
   #main .service-perspective-caption>h3{font-size:20px;line-height:1.25}

@@ -13,7 +13,7 @@ const VIDEO_CAPTIONS = [
 
 export const COMPANY_VIDEOS = VIDEO_CAPTIONS.map((title, index) => {
   const clip = (index % 5) + 1;
-  return { id: index + 1, title, src: `/videos/clips/accumax-${String(clip).padStart(2, '0')}.mp4`, poster: `/videos/posters/accumax-video-${clip}.jpg` };
+  return { id: index + 1, title, src: `/videos/clips/accumax-${String(clip).padStart(2, '0')}.mp4`, poster: `/videos/posters/accumax-video-${clip}-278.webp` };
 });
 
 export function VideoGallery() {

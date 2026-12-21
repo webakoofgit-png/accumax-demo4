@@ -6,9 +6,23 @@ import { HomeTestimonials } from './components/HomeTestimonials';
 import { CompanyStats } from './components/CompanyStats';
 import { ProjectPerspectivesGrid } from './components/ProjectPerspectivesGrid';
 import logoMark from './assets/images/logo-mark-outline.svg';
-import aboutSubstation from './assets/images/about-01.jpg';
-import transmissionPhoto from './assets/images/transmission-wide.jpg';
-import aboutPerspective from './assets/home page img/_A CONNECTED PERSPECTIVE.png';
+import aboutSubstation from './assets/placements/Desktop/02-About/v4-about-desktop-1000.webp';
+import transmissionPhoto from './assets/placements/Shared/01-Home/transmission-wide-Degms_oc-1920.webp';
+import aboutPerspective from './assets/placements/Desktop/01-Home/ram-big-picture-desktop-614.webp';
+import enquiryTest from './assets/placements/Desktop/01-Home/ram-enquiry-test-desktop-772.webp';
+import enquiryExport from './assets/placements/Desktop/01-Home/ram-enquiry-export-desktop-386.webp';
+import enquirySupply from './assets/placements/Desktop/01-Home/ram-enquiry-supply-desktop-772.webp';
+import epcExpertiseMobile from './assets/placements/03-Expertise/v8-epc-expertise-mobile-480.webp';
+import panelExpertiseMobile from './assets/placements/03-Expertise/acpl-panel-expertise-mobile-358.webp';
+import panelExpertiseDesktop from './assets/placements/Desktop/03-Expertise/acpl-panel-expertise-desktop-531.webp';
+import substationExpertiseMobile from './assets/placements/03-Expertise/v4-substation-expertise-expertise-mobile-480.webp';
+import substationExpertiseDesktop from './assets/placements/Desktop/03-Expertise/v4-substation-expertise-expertise-desktop-1062.webp';
+import relayExpertiseMobile from './assets/placements/03-Expertise/v4-relay-expertise-expertise-mobile-480.webp';
+import relayExpertiseDesktop from './assets/placements/Desktop/03-Expertise/v4-relay-expertise-expertise-desktop-1062.webp';
+import exportExpertiseMobile from './assets/placements/03-Expertise/ram-export-expertise-mobile-358.webp';
+import exportExpertiseDesktop from './assets/placements/Desktop/03-Expertise/ram-export-expertise-desktop-531.webp';
+import solarExpertiseMobile from './assets/placements/03-Expertise/v5-solar-expertise-mobile-480.webp';
+import solarExpertiseDesktop from './assets/placements/Desktop/03-Expertise/v5-solar-expertise-desktop-1536.webp';
 import { Careers } from './components/Careers';
 import { VideoGallery } from './components/VideoGallery';
 import { OpeningFilm } from "./components/OpeningFilm";
@@ -29,9 +43,10 @@ import "./components/story-colors.css";
 import "./components/engineering-step-thumbnails.css";
 import "./projects-page.css";
 import "./industry-detail.css";
-import { ConnectionCollage } from "./components/ConnectionCollage";
-import cementPlant from "./assets/all images/industry-cement.jpg";
-import productionMachinery from "./assets/all images/industry-plastics-1600.webp";
+import principleEngineering from './assets/placements/Desktop/01-Home/principle-engineering-desktop-1348.webp';
+import principlePrecision from './assets/placements/Desktop/01-Home/v4-precision-desktop-1348.webp';
+import principleReliability from './assets/placements/Desktop/01-Home/principle-reliability-desktop-1348.webp';
+import principleProgress from './assets/placements/Desktop/01-Home/v6-progress-desktop-1600.webp';
 import { useWeb3Form } from './forms/useWeb3Form';
 import { PhoneInput } from './forms/PhoneInput';
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -90,6 +105,7 @@ import {
   QUALITY_POINTS,
   CLIENT_LOGOS,
   EXPERTISE_CATEGORIES,
+  INDUSTRY_DIRECTORY_COPY,
 } from "./data";
 gsap.registerPlugin(ScrollTrigger);
 const PERSPECTIVE_CAPTIONS: Record<string, string> = {
@@ -104,7 +120,7 @@ const PERSPECTIVE_CAPTIONS: Record<string, string> = {
 };
 const CONTACT_SERVICE_OPTIONS = SERVICE_OPTIONS.map(title => title === 'GIS Erection & Testing' ? 'GIS Erection & Supervision' : title);
 type InsightItem = [string, string];
-const INSIGHT_GROUPS: Array<{ title: string; items: InsightItem[] }> = [
+const LEGACY_INSIGHT_GROUPS: Array<{ title: string; items: InsightItem[] }> = [
   { title: 'Electrical EPC', items: [[FIELD_IMAGES.outdoorSubstation, 'Outdoor air-insulated substation'], [FIELD_IMAGES.siteInstallation, 'Crane positioning a prefabricated E-House'], [FIELD_IMAGES.transformerErection, 'Site crew positioning a power transformer']] },
   { title: 'Live electrical panel cleaning', items: [[FIELD_IMAGES.electricalPanel, 'Before / After — NWK 747 · Panel exterior · Power off'], [FIELD_IMAGES.controlPanels, 'Electrical cabinet documented for a panel cleaning assignment'], [FIELD_IMAGES.switchgearPanels, 'Before / After — NWK 99 OPP · Panel interior · Non-conductive cleaner']] },
   { title: 'Testing & commissioning', items: [[FIELD_IMAGES.testing, 'Technicians working on electrical protection panels'], [FIELD_IMAGES.outdoorSubstation, 'Outdoor field testing at an electrical substation'], [FIELD_IMAGES.relayTestKit, 'A single engineer demonstrating the OMICRON CPC 100 test kit']] },
@@ -112,6 +128,41 @@ const INSIGHT_GROUPS: Array<{ title: string; items: InsightItem[] }> = [
   { title: 'Solar & EV infrastructure', items: [[FIELD_IMAGES.solar, 'Ground-mounted solar modules'], [FIELD_IMAGES.ev, 'EV chargers under a solar canopy'], [FIELD_IMAGES.solar, 'Surface and cell detail of ground-mounted solar modules']] },
   { title: 'People at work', items: [[FIELD_IMAGES.siteTeam, 'Site engineering team at a safety briefing'], [FIELD_IMAGES.teamGroup, 'Accumax Controls team group photo'], [FIELD_IMAGES.team, 'Accumax Controls anniversary group photo']] },
 ];
+const INSIGHT_GROUPS: Array<{ title: string; items: InsightItem[] }> = [{ title: 'Engineering insights', items: [
+  [FIELD_IMAGES.gisHall, 'Gas-insulated switchgear inside a substation hall'],
+  [FIELD_IMAGES.outdoorSubstation, 'Outdoor air-insulated substation'],
+  [FIELD_IMAGES.siteInstallation, 'Crane positioning a prefabricated E-House'],
+  [FIELD_IMAGES.transformerOriginal, 'Power transformer'],
+  [FIELD_IMAGES.switchgearGallery, 'Indoor switchgear panels and overhead cable trays'],
+  [FIELD_IMAGES.controlPanelsOriginal, 'Electrical control and protection panels'],
+  [FIELD_IMAGES.panelBeforeAfter, 'Electrical panel with rotary switches and indicator lights'],
+  [FIELD_IMAGES.testing, 'Technicians working on electrical protection panels'],
+  [FIELD_IMAGES.cmc356, 'OMICRON CMC 500 protection relay test set'],
+  [FIELD_IMAGES.gisAccess, 'Access platform beside gas-insulated switchgear'],
+  [FIELD_IMAGES.gisDetail, 'Gas-insulated switchgear close-up'],
+  [FIELD_IMAGES.cableTrays, 'Cable trays and power cables at an installation site'],
+  [FIELD_IMAGES.transformerErection, 'Site crew positioning a power transformer'],
+  [FIELD_IMAGES.siteLifting, 'Crane lifting a prefabricated electrical enclosure'],
+  [FIELD_IMAGES.siteEngineeringTeam, 'Site engineering team at a safety briefing'],
+  [FIELD_IMAGES.engineeringTeam, 'Accumax Controls team group photo'],
+  [FIELD_IMAGES.teamGroupPhoto, 'Accumax Controls team members'],
+  [FIELD_IMAGES.team, 'Accumax Controls anniversary group photo'],
+  [FIELD_IMAGES.solar, 'Ground-mounted solar panels'],
+  [FIELD_IMAGES.ev, 'EV chargers under a solar canopy'],
+] }];
+const INSIGHT_TITLE_TONES: Record<string, [string, string]> = {
+  'Electrical EPC': ['Electrical ', 'EPC'],
+  'Live electrical panel cleaning': ['Live Electrical and ', 'Control Panel Cleaning'],
+  'Testing & commissioning': ['Testing & ', 'commissioning'],
+  'Gas-insulated switchgear': ['Gas-insulated ', 'switchgear'],
+  'Solar & EV infrastructure': ['Solar & ', 'EV infrastructure'],
+  'People at work': ['People at ', 'work'],
+};
+const ACTIVE_INSIGHT_GROUPS = LEGACY_INSIGHT_GROUPS.map(group => group.title === 'Live electrical panel cleaning'
+  ? { ...group, items: [[FIELD_IMAGES.electricalPanel, 'Control-panel exterior'], [FIELD_IMAGES.cleaningField, 'Electrical cabinet documented for a panel cleaning assignment'], [FIELD_IMAGES.panelBeforeAfterVertical, 'Electrical panel interior']] as InsightItem[] }
+  : group.title === 'Testing & commissioning'
+    ? { ...group, items: [[FIELD_IMAGES.testingPanelRoom, 'Testing and commissioning control panels'], [FIELD_IMAGES.testingField, 'Technicians testing electrical equipment in the field'], [FIELD_IMAGES.relayTestKit, 'OMICRON CMC 500 protection relay test set']] as InsightItem[] }
+  : group);
 const Img = ({
   src,
   alt,
@@ -405,6 +456,9 @@ function Footer() {
 }
 function ServicesList() {
   const [active, setActive] = useState(0);
+  const visibleExpertiseCategories = EXPERTISE_CATEGORIES.filter(item => item.title !== 'Trading');
+  const activeExpertise = visibleExpertiseCategories[Math.max(0, active)];
+  const activeImage = active === 0 ? FIELD_IMAGES.electricalEpcPreview : active === 1 ? panelExpertiseDesktop : active === 2 ? substationExpertiseDesktop : active === 3 ? relayExpertiseDesktop : active === 4 ? exportExpertiseDesktop : active === 6 ? solarExpertiseDesktop : activeExpertise.image;
   return (
     <div className="services-layout">
       <div className="service-preview">
@@ -415,10 +469,15 @@ function ServicesList() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            <Img
-              src={EXPERTISE_CATEGORIES[Math.max(0, active)].image}
-              alt={EXPERTISE_CATEGORIES[Math.max(0, active)].title}
-            />
+            <picture>
+              {active === 0 && <source media="(max-width: 640px)" srcSet={epcExpertiseMobile} />}
+              {active === 1 && <source media="(max-width: 640px)" srcSet={panelExpertiseMobile} />}
+              {active === 2 && <source media="(max-width: 640px)" srcSet={substationExpertiseMobile} />}
+              {active === 3 && <source media="(max-width: 640px)" srcSet={relayExpertiseMobile} />}
+              {active === 4 && <source media="(max-width: 640px)" srcSet={exportExpertiseMobile} />}
+              {active === 6 && <source media="(max-width: 640px)" srcSet={solarExpertiseMobile} />}
+              <Img src={activeImage} alt={activeExpertise.title} />
+            </picture>
           </motion.div>
         </AnimatePresence>
         <span className="image-caption">
@@ -427,7 +486,7 @@ function ServicesList() {
         <p>{EXPERTISE_CATEGORIES[Math.max(0, active)].short}</p>
       </div>
       <div className="service-list">
-        {EXPERTISE_CATEGORIES.map((s, i) => (
+        {visibleExpertiseCategories.map((s, i) => (
           <div
             className={active === i ? "selected" : ""}
             key={s.slug}
@@ -454,7 +513,15 @@ function ServicesList() {
               </button>
               {active === i && (
                 <>
-                  <Img src={s.image} alt={s.title} />
+                  <picture>
+                    {s.slug === 'epc-projects' && <source media="(max-width: 640px)" srcSet={epcExpertiseMobile} />}
+                    {s.slug === 'panel-cleaning' && <source media="(max-width: 640px)" srcSet={panelExpertiseMobile} />}
+                    {s.slug === 'substation-testing-commissioning' && <source media="(max-width: 640px)" srcSet={substationExpertiseMobile} />}
+                    {s.slug === 'scada-relay-testing' && <source media="(max-width: 640px)" srcSet={relayExpertiseMobile} />}
+                    {s.slug === 'export' && <source media="(max-width: 640px)" srcSet={exportExpertiseMobile} />}
+                    {s.slug === 'solar-ev-station' && <source media="(max-width: 640px)" srcSet={solarExpertiseMobile} />}
+                    <Img src={s.slug === 'epc-projects' ? FIELD_IMAGES.electricalEpcPreview : s.slug === 'panel-cleaning' ? panelExpertiseDesktop : s.slug === 'substation-testing-commissioning' ? substationExpertiseDesktop : s.slug === 'scada-relay-testing' ? relayExpertiseDesktop : s.slug === 'export' ? exportExpertiseDesktop : s.slug === 'solar-ev-station' ? solarExpertiseDesktop : s.image} alt={s.title} />
+                  </picture>
                   <p>{s.short}</p>
                 </>
               )}
@@ -466,10 +533,10 @@ function ServicesList() {
   );
 }
 const STORY_PHOTOS = [
-  [cementPlant, 'Conveyors and silos at a cement plant'],
-  [productionMachinery, 'Industrial production machinery with automated controls'],
-  [FIELD_IMAGES.transformerErection, 'Site crew positioning a power transformer'],
-  [FIELD_IMAGES.ev, 'EV chargers under a solar canopy'],
+  [principleEngineering, 'Engineering drawings for an electrical bay'],
+  [principlePrecision, 'Precision electrical engineering and protection work'],
+  [principleReliability, 'Reliable electrical infrastructure in the field'],
+  [principleProgress, 'Progress by design across industrial infrastructure'],
 ] as const;
 const STORY_SOURCES = STORY_PHOTOS.map(([src]) => src);
 
@@ -552,26 +619,43 @@ function ProjectsPage() {
   </section>;
 }
 function FeaturedProjectCards() {
+  const titleTones: Record<string, [string, string]> = {
+    "gis-substation-erection": ["Alkuti Solar ", "Power Plant"],
+    "ais-substation-epc": ["AdaniConneX Data ", "Centre"],
+    "solar-power-project": ["Kiaka and Nobéré ", "Substation Package"],
+    "relay-panel-commissioning": ["DMIC Electrical ", "Commissioning"],
+    "ehouse-solution": ["Volkswagen Car ", "Plant, Chakan"],
+    "ev-charging-infrastructure": ["BEST Marol Bus ", "Charging Depot"],
+  };
+  const projectIds: Record<string, number> = {
+    "gis-substation-erection": 18,
+    "ais-substation-epc": 19,
+    "solar-power-project": 68,
+    "relay-panel-commissioning": 57,
+    "ehouse-solution": 1,
+    "ev-charging-infrastructure": 11,
+  };
+
   return (
-    <>
-    <div className="project-grid">
+    <div className="flagships">
+      <div className="flagship-grid">
       {PROJECTS.slice(0, 6).map((p) => (
-        <article className="project-card" key={p.slug}>
-          <div className="project-image">
-            <Img src={p.image} alt={p.title} />
-          </div>
-          <div className="project-meta">
-            <span>{p.featuredLabel ?? `${p.num} / ${p.category}`}</span>
-          </div>
-          <Heading as="h3">{p.title}</Heading>
+        <article className="flagship-card" key={p.slug}>
+          <div className="flagship-copy">
+            <p className="eyebrow">{p.featuredLabel ?? `${p.num} / ${p.category}`}</p>
+            <h3 className="two-tone-heading">
+              <span className="heading-tone-primary">{titleTones[p.slug]?.[0] ?? p.title}</span>
+              {titleTones[p.slug] && <span className="heading-tone-muted">{titleTones[p.slug][1]}</span>}
+            </h3>
           {p.featuredMeta && <strong className="featured-project-meta">{p.featuredMeta}</strong>}
           {p.featuredDescription && <p className="featured-project-description">{p.featuredDescription}</p>}
-          <span className="text-link featured-project-link"><span className="button-label">View in project register</span><ArrowUpRight size={16} /></span>
+            <Link className="site-cta featured-project-link" to={`/projects#project-${projectIds[p.slug] ?? p.num}`}><span className="button-label">View in project register</span><ArrowUpRight size={16} /></Link>
+          </div>
         </article>
       ))}
+      </div>
+      <Link className="button flagship-all" to="/projects"><span className="button-label">View all projects</span><ArrowUpRight size={18} /></Link>
     </div>
-    <div className="featured-projects-footer"><Link className="button" to="/projects"><span className="button-label">View all projects</span><ArrowUpRight size={18} /></Link></div>
-    </>
   );
 }
 function CounterItem({
@@ -726,7 +810,7 @@ function Industries({ full = false }: { full?: boolean }) {
         >
           <span className="eyebrow">{String(i + 1).padStart(2, "0")}</span>
           <Heading as="h3">{v.name}</Heading>
-          <p>{v.applications}</p>
+          <p>{INDUSTRY_DIRECTORY_COPY[v.name] ?? v.applications}</p>
           <ArrowUpRight />
           {active === i && <Img src={v.image} alt="" />}
         </Link>
@@ -849,7 +933,7 @@ function Home() {
         </div>
         <IndustryWindows />
       </section>
-      <section className="image-break image-break--collage">
+      <section className="image-break image-break--plain">
         <Img
           src={transmissionPhoto}
           alt="Power transmission infrastructure"
@@ -866,7 +950,6 @@ function Home() {
               See what we do </span><ArrowUpRight />
             </Link>
           </div>
-          <ConnectionCollage />
         </div>
       </section>
       <section className="section why">
@@ -921,7 +1004,7 @@ function Home() {
           <Link className="home-contact-card" to="/contact">
             <div className="home-contact-image">
               <Img
-                src={FIELD_IMAGES.gisAccess}
+                src={enquiryTest}
                 alt="Site crew working beside gas-insulated switchgear and an access platform"
               />
             </div>
@@ -934,7 +1017,7 @@ function Home() {
           <Link className="home-contact-card" to="/services/export">
             <div className="home-contact-image">
               <Img
-                src={FIELD_IMAGES.siteLifting}
+                src={enquiryExport}
                 alt="Crane lifting a prefabricated electrical enclosure"
               />
             </div>
@@ -946,7 +1029,7 @@ function Home() {
           </Link>
           <Link className="home-contact-card" to="/contact">
             <div className="home-contact-image">
-              <Img src={FIELD_IMAGES.team} alt="Accumax Controls team" />
+              <Img src={enquirySupply} alt="Electrical materials staged for domestic supply" />
             </div>
             <Heading as="h3"><span className="motion-line"><span>Let’s work</span></span>{' '}<span className="motion-line"><span>together</span></span></Heading>
             <p>Share your material list, delivery location and required date.</p>
@@ -1286,7 +1369,7 @@ function ServiceDetail() {
 function Insights() {
   const [filter, setFilter] = useState<'Photos' | 'Videos'>('Photos');
   const [selected, setSelected] = useState<number | null>(null);
-  const galleryItems = INSIGHT_GROUPS.flatMap(group => group.items);
+  const galleryItems = ACTIVE_INSIGHT_GROUPS.flatMap(group => group.items);
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelected(null);
@@ -1299,7 +1382,7 @@ function Insights() {
       <section className="section page-intro gallery-section">
         <header className="gallery-heading">
           <span className="eyebrow">INSIGHTS</span>
-          <Heading as="h1">A closer look at the work.</Heading>
+          <Heading as="h1"><span className="heading-tone-primary">A closer look </span><span className="heading-tone-muted">at the work.</span></Heading>
         </header>
         <div className="filters" role="group" aria-label="Gallery media filters">
           {(['Photos', 'Videos'] as const).map((f) => (
@@ -1315,8 +1398,8 @@ function Insights() {
           ))}
         </div>
         {filter === 'Photos' ? <div className="insight-groups">
-          {INSIGHT_GROUPS.map(group => <section className="insight-group" key={group.title} aria-labelledby={`insight-${group.title.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}>
-            <h2 id={`insight-${group.title.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}>{group.title}</h2>
+          {ACTIVE_INSIGHT_GROUPS.map(group => <section className="insight-group" key={group.title} aria-labelledby={`insight-${group.title.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}>
+            <h2 id={`insight-${group.title.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}><span className="heading-tone-primary">{INSIGHT_TITLE_TONES[group.title]?.[0] ?? group.title}</span>{INSIGHT_TITLE_TONES[group.title] && <span className="heading-tone-muted">{INSIGHT_TITLE_TONES[group.title][1]}</span>}</h2>
             <div className="gallery-grid">{group.items.map(([src, caption]) => {
               const index = galleryItems.findIndex(([item, itemCaption]) => item === src && itemCaption === caption);
               return <button key={`${group.title}-${caption}`} onClick={() => setSelected(index)} aria-label={`Enlarge engineering photograph: ${caption}`}><Img src={src} alt={caption} /><span className="gallery-photo-overlay" aria-hidden="true"><span><span className="button-label">{caption}</span></span><ArrowUpRight size={22} /></span></button>;

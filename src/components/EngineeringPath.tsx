@@ -6,17 +6,14 @@ import { useReadyImageSelection } from '../motion/useReadyImageSelection';
 import { useSwipeNavigation } from '../motion/useSwipeNavigation';
 import gsap from 'gsap';
 import './engineering-path.css';
-import { FIELD_IMAGES } from '../field-images';
-import paperMill from '../assets/all images/industry-pulp-paper.jpg';
-
 export const ENGINEERING_STAGE_IMAGES = [
-  FIELD_IMAGES.electricalEpc,
-  FIELD_IMAGES.siteInstallation,
-  FIELD_IMAGES.controlPanels,
-  FIELD_IMAGES.gisHall,
-  FIELD_IMAGES.testing,
-  FIELD_IMAGES.outdoorSubstation,
-  paperMill,
+  new URL('../assets/placements/Desktop/01-Home/v8-stage-understand-desktop-1600.webp', import.meta.url).href,
+  new URL('../assets/placements/Desktop/01-Home/ram-stage-plan-desktop-1920.webp', import.meta.url).href,
+  new URL('../assets/placements/Desktop/01-Home/ram-stage-engineer-desktop-1600.webp', import.meta.url).href,
+  new URL('../assets/placements/Desktop/01-Home/v8-stage-execute-desktop-1600.webp', import.meta.url).href,
+  new URL('../assets/placements/Desktop/01-Home/v8-stage-test-desktop-1536.webp', import.meta.url).href,
+  new URL('../assets/placements/Desktop/01-Home/ram-stage-deliver-desktop-1600.webp', import.meta.url).href,
+  new URL('../assets/placements/Desktop/01-Home/ram-stage-connections-desktop-1348.webp', import.meta.url).href,
 ] as const;
 const stageBackground = (index: number) => `linear-gradient(90deg,#0b172bd9,#0b172b73 65%,#0b172b40),url("${ENGINEERING_STAGE_IMAGES[index]}")`;
 

@@ -1,19 +1,20 @@
-import powerUtilitiesPhoto from './assets/all images/industry-power-utilities.jpg';
-import dataCentresPhoto from './assets/all images/industry-data-centres.jpg';
-import automobilesPhoto from './assets/all images/industry-automobiles.jpg';
-import refineriesPhoto from './assets/all images/industry-refineries.jpg';
-import chemicalPhoto from './assets/all images/industry-chemical-480.webp';
-import pharmaceuticalPhoto from './assets/all images/industry-pharmaceutical.jpg';
-import foodBeveragePhoto from './assets/all images/industry-food-beverage-960.webp';
-import cementPhoto from './assets/all images/industry-cement.jpg';
-import metroPhoto from './assets/all images/industry-metro-480.webp';
-import evStationsPhoto from './assets/all images/industry-ev-stations.jpg';
-import textilesPhoto from './assets/all images/industry-textiles.jpg';
-import miningPhoto from './assets/all images/industry-mining.jpg';
-import plasticsPhoto from './assets/all images/industry-plastics-1600.webp';
-import educationPhoto from './assets/all images/industry-education.jpg';
-import pulpPaperPhoto from './assets/all images/industry-pulp-paper.jpg';
-import logo from './assets/images/logo.png';
+import powerUtilitiesPhoto from './assets/placements/Shared/01-Home/v4-utilities-home-1100.webp';
+import dataCentresPhoto from './assets/placements/Shared/01-Home/industry-data-centres-BQKM6Fv6-1920.webp';
+import automobilesPhoto from './assets/placements/Shared/04-Industry-Solutions/v5-matrix-automobiles-480.webp';
+import refineriesPhoto from './assets/placements/Shared/04-Industry-Solutions/v5-matrix-refineries-480.webp';
+import chemicalPhoto from './assets/placements/Shared/04-Industry-Solutions/v5-matrix-chemical-industries-480.webp';
+import pharmaceuticalPhoto from './assets/placements/Shared/01-Home/industry-pharmaceutical-CWhr5LB4-2528.webp';
+import foodBeveragePhoto from './assets/placements/Shared/04-Industry-Solutions/industry-food-beverage-960-B0G-aZNR-960.webp';
+import cementPhoto from './assets/placements/Shared/04-Industry-Solutions/industry-cement-AHOgAD2P-1920.webp';
+import metroPhoto from './assets/placements/Shared/04-Industry-Solutions/ram-industry-metro-desktop-480.webp';
+import steelPhoto from './assets/placements/Shared/04-Industry-Solutions/v6-steel-rolling-mill-480.webp';
+import evStationsPhoto from './assets/placements/Shared/04-Industry-Solutions/industry-ev-stations-B6CYosbI-1920.webp';
+import textilesPhoto from './assets/placements/Shared/04-Industry-Solutions/industry-textiles-DdnYznca-1920.webp';
+import miningPhoto from './assets/placements/Shared/04-Industry-Solutions/industry-mining-BBIn0_Na-1920.webp';
+import plasticsPhoto from './assets/placements/Shared/04-Industry-Solutions/industry-plastics-1600-B4iJ6xQ6-1600.webp';
+import educationPhoto from './assets/placements/Shared/04-Industry-Solutions/industry-education-H_aom4ou-1920.webp';
+import pulpPaperPhoto from './assets/placements/Shared/04-Industry-Solutions/industry-pulp-paper-BCq5DHP6-1920.webp';
+import logo from './assets/placements/Shared/07-Brand-and-Logos/logo-ho-nxMLf-406.webp';
 import { FIELD_IMAGES, FIELD_GALLERY } from './field-images';
 import { SERVICE_CONTENT } from './service-content';
 
@@ -175,9 +176,29 @@ export const INDUSTRIES: Industry[] = [
   { name: "Plastic Industries", image: plasticsPhoto, applications: "Power distribution and production line controls." },
   { name: "Educational", image: educationPhoto, applications: "Campus power and equipment maintenance." },
   { name: "Pulp & Paper", image: pulpPaperPhoto, applications: "Electrical testing and mill maintenance." },
-  { name: "Steel & Metals", image: powerUtilitiesPhoto, applications: "GIS, transformers and shutdown testing." },
+  { name: "Steel & Metals", image: steelPhoto, applications: "GIS, transformers and shutdown testing." },
   { name: "Solar & Renewable Energy", image: FIELD_IMAGES.solar, applications: "Solar EPC, grid connection and testing." },
 ];
+
+export const INDUSTRY_DIRECTORY_COPY: Record<string, string> = {
+  'Power Utilities': 'Substation bays, relay testing and SCADA. Work covers new bays and upgrades to installed equipment, with protection checks and automation interfaces planned around outage windows.',
+  'Data Centers': 'Incoming power, transformers and commissioning. We plan electrical infrastructure around phased load, redundancy requirements and connections to systems already in service.',
+  Automobiles: 'Plant distribution, protection and panel maintenance. Installation, testing and maintenance are planned around production schedules, with clear interfaces between line equipment and plant utilities.',
+  Refineries: 'Switchgear, protection upgrades and testing. Electrical packages and protection checks are planned around operating areas, approved access and agreed shutdown windows.',
+  'Chemical Industries': 'Plant power, transformer testing and maintenance. We support plant distribution and electrical maintenance, with testing and installation scopes aligned to access and process requirements.',
+  Pharmaceutical: 'Electrical installation, relay retrofit and maintenance. We plan electrical work around critical utility loads, site procedures and plant documentation requirements.',
+  'Food & Beverage': 'Plant power, motor control and maintenance. Work can cover incoming power, production equipment and electrical maintenance during agreed plant access windows.',
+  'Cement Industries': 'MCC and PCC panels, drives and electrical works. Electrical scopes support plant drives, distribution and control equipment from installation through testing and handover.',
+  Metro: 'Substations, panels, cabling and earthing. We support rail power systems with installation, testing and commissioning planned around station and depot interfaces.',
+  'EV Stations': 'Charging infrastructure for depots and businesses. We review incoming power, distribution and protection needs to support the chargers and operating profile of each site.',
+  'Textile Industries': 'Power distribution and plant maintenance. We support production lines and utilities through electrical installation, testing and maintenance planned around plant access.',
+  'Mining Industry': 'Grid connection, substations and commissioning. Work covers incoming power and substation equipment, with site testing planned around plant and grid interfaces.',
+  'Plastic Industries': 'Power distribution and production line controls. We support power and control systems for machinery, drives and production utilities from installation through maintenance.',
+  Educational: 'Campus power and equipment maintenance. Our scope covers campus distribution, equipment supply and maintenance planned around occupancy and access.',
+  'Pulp & Paper': 'Electrical testing and mill maintenance. We support mill power systems with testing, panel maintenance and electrical upgrades planned around operational needs.',
+  'Steel & Metals': 'GIS, transformers and shutdown testing. Substation, transformer and protection work is scheduled around plant outages and interfaces with operating equipment.',
+  'Solar & Renewable Energy': 'Solar EPC, grid connection and testing. We support ground-mounted solar projects through electrical design, installation, evacuation interfaces and commissioning.',
+};
 
 /** Company scope and contact details checked against accumaxcontrols.com. Detailed service scopes and sample project profiles require company review. */
 export type Project = {

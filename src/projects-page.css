@@ -19,6 +19,43 @@
 #main[data-route="/featured-works"] .featured-project-link { margin-top: auto; padding-top: 18px; font-size: 12px; }
 #main[data-route="/featured-works"] .featured-projects-footer { display: flex; justify-content: center; margin-top: 48px; }
 #main .projects-page.section { padding-top: 28px; }
+
+/* Featured works follows the editorial card rhythm used on the reference page. */
+#main[data-route="/featured-works"] .flagships { margin-top: 34px; }
+#main[data-route="/featured-works"] .flagship-lead {
+  max-width: 760px; margin: 0 0 42px; color: #687066; font-size: 18px; line-height: 1.6;
+}
+#main[data-route="/featured-works"] .flagship-originals { margin-bottom: 28px; }
+#main[data-route="/featured-works"] .flagship-originals figure { width: min(100%, 520px); margin: 0; }
+#main[data-route="/featured-works"] .flagship-originals picture { display: block; overflow: hidden; aspect-ratio: 410 / 520; background: #e7e6df; }
+#main[data-route="/featured-works"] .flagship-originals img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#main[data-route="/featured-works"] .flagship-originals figcaption { padding-top: 13px; }
+#main[data-route="/featured-works"] .flagship-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 18px;
+}
+#main[data-route="/featured-works"] .flagship-card {
+  min-width: 0; min-height: 450px; background: #eeeee8; border: 1px solid var(--line); display: flex;
+}
+#main[data-route="/featured-works"] .flagship-copy { display: flex; flex-direction: column; width: 100%; padding: 28px; }
+#main[data-route="/featured-works"] .flagship-copy .eyebrow { margin: 0 0 25px; font-size: 11px; }
+#main[data-route="/featured-works"] .two-tone-heading { margin: 0; font-size: clamp(25px, 2.1vw, 34px); line-height: 1.08; letter-spacing: -.045em; }
+#main[data-route="/featured-works"] .two-tone-heading span { display: inline; }
+#main[data-route="/featured-works"] .heading-tone-muted { color: #92948b; }
+#main[data-route="/featured-works"] .flagship-copy .featured-project-meta { margin-top: 24px; font-size: 16px; line-height: 1.45; }
+#main[data-route="/featured-works"] .flagship-copy .featured-project-description { margin-top: 13px; }
+#main[data-route="/featured-works"] .flagship-copy .featured-project-link { margin-top: auto; padding-top: 26px; }
+#main[data-route="/featured-works"] .flagship-all { margin: 48px auto 0; display: flex; width: fit-content; }
+@media (max-width: 1000px) {
+  #main[data-route="/featured-works"] .flagship-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  #main[data-route="/featured-works"] .flagship-lead { margin-bottom: 28px; font-size: 16px; }
+  #main[data-route="/featured-works"] .flagship-originals figure { width: 100%; }
+  #main[data-route="/featured-works"] .flagship-originals picture { aspect-ratio: 4 / 5; }
+  #main[data-route="/featured-works"] .flagship-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  #main[data-route="/featured-works"] .flagship-card { min-height: 390px; }
+  #main[data-route="/featured-works"] .flagship-copy { padding: 22px; }
+}
 .projects-page-heading { max-width: 850px;margin-bottom: 28px; }
 .projects-page-heading h1 {
   --heading-muted: var(--brand);

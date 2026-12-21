@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
-import { FEATURED_INDUSTRIES as industries } from '../data';
+import { FEATURED_INDUSTRIES as industries, INDUSTRY_DIRECTORY_COPY } from '../data';
 import './industry-windows.css';
 
 const industryEnquiry = (name: string) => '/contact?industry=' + encodeURIComponent(name);
@@ -139,7 +139,7 @@ export function IndustryWindows() {
       <div className="iw-copy" key={active}>
         <span className="iw-photo-label">BUILT AROUND YOUR WORLD</span>
         <Heading as="h3">{lines.map(line => <span className="iw-title-line" key={line}><span>{line}</span></span>)}</Heading>
-        <p>{industry.applications}.</p>
+        <p>{INDUSTRY_DIRECTORY_COPY[industry.name] ?? `${industry.applications}.`}</p>
       </div>
       <div className="iw-progress" aria-hidden="true"><span/></div>
     </div>

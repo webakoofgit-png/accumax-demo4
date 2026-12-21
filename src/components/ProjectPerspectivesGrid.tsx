@@ -3,6 +3,13 @@ import { useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import commissioningPhoto from '../assets/all images/gis-detail-575.webp';
+import epcTile from '../assets/placements/Desktop/01-Home/v8-crew-tile-desktop-696.webp';
+import solarTile from '../assets/placements/Desktop/01-Home/v4-solar-tile-desktop-580.webp';
+import gisTile from '../assets/placements/Shared/03-Expertise/gis-gallery-enhanced-BgfceBAG-1920.webp';
+import panelTile from '../assets/placements/Desktop/01-Home/acpl-panel-tile-desktop-290.webp';
+import relayTile from '../assets/placements/Desktop/01-Home/v6-omicron-tile-desktop-696.webp';
+import exportTile from '../assets/placements/Desktop/01-Home/v4-export-tile-desktop-580.webp';
+import fabricationTile from '../assets/placements/Desktop/01-Home/ram-fabrication-tile-desktop-290.webp';
 import { SERVICES } from '../data';
 import { Heading } from './Heading';
 import './project-perspectives-grid.css';
@@ -23,6 +30,16 @@ const photoModifiers: Partial<Record<string, string>> = {
   'fabrication-civil-work': 'service-perspective-photo--fabrication',
   'solar-ev-station': 'service-perspective-photo--solar',
 };
+const referenceTiles: Record<string, string> = {
+  'epc-projects': epcTile,
+  'solar-ev-station': solarTile,
+  'gis-erection-supervision': gisTile,
+  'panel-cleaning': panelTile,
+  'scada-relay-testing': relayTile,
+  export: exportTile,
+  'fabrication-civil-work': fabricationTile,
+};
+const referenceOrder = ['epc-projects', 'solar-ev-station', 'gis-erection-supervision', 'panel-cleaning', 'scada-relay-testing', 'fabrication-civil-work', 'export'];
 
 export function ProjectPerspectivesGrid() {
   const track = useRef<HTMLDivElement>(null);
@@ -76,12 +93,12 @@ export function ProjectPerspectivesGrid() {
       <div><span className="eyebrow">03 / PROJECT PERSPECTIVES</span><Heading as="h2" id="service-perspectives-heading" className="section-title">Expertise in <em>perspective.</em></Heading></div>
     </header>
     <div className="service-perspectives-grid" ref={track}>
-      {SERVICES.filter(service => service.slug !== 'trading').map(service => {
+      {referenceOrder.map(slug => SERVICES.find(service => service.slug === slug)).filter((service): service is typeof SERVICES[number] => Boolean(service)).map(service => {
         const title = service.slug === 'gis-erection-supervision' ? 'GIS Erection & Testing' : service.title;
         const isCommissioning = service.slug === 'substation-testing-commissioning';
         return <Link className="service-perspective-card" to={'/services/' + service.slug} key={service.slug}>
           <div className={['service-perspective-photo', photoModifiers[service.slug]].filter(Boolean).join(' ')}>
-            <img src={isCommissioning ? commissioningPhoto : service.image} alt={isCommissioning ? 'Gas-insulated switchgear inside a substation' : title} loading="lazy" decoding="async" />
+            <img src={isCommissioning ? commissioningPhoto : (referenceTiles[service.slug] ?? service.image)} alt={isCommissioning ? 'Gas-insulated switchgear inside a substation' : title} loading="lazy" decoding="async" />
             <span className="service-perspective-arrow" aria-hidden="true"><ArrowUpRight size={22} /></span>
             <div className="service-perspective-overlay" aria-hidden="true"><strong>{title}</strong><p>{service.short}</p></div>
           </div>
