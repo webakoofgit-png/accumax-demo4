@@ -24,8 +24,8 @@
 #main .service-perspective-card:is(:hover,:focus-visible) .service-perspective-photo:not(.service-perspective-photo--contain)>img{transform:scale(1.04)}
 #main .service-perspective-card:is(:hover,:focus-visible) .service-perspective-overlay{opacity:1}
 #main .service-perspective-card:focus-visible{outline:3px solid var(--brand);outline-offset:4px}
-#main .service-perspective-caption{position:relative;flex:1;padding:22px 20px 24px;min-width:0;text-align:center}
-#main .service-perspective-caption>h3{font-size:clamp(21px,1.7vw,27px);line-height:1.25;letter-spacing:-.045em}
+#main .service-perspective-caption{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;padding:22px 20px 24px;min-width:0;text-align:center}
+#main .service-perspective-caption>h3{font-size:clamp(21px,1.7vw,27px);line-height:1.25;letter-spacing:-.045em;text-align:center}
 #root #main .service-perspective-caption>p{font-size:14px;line-height:1.7;margin:12px 0 0;color:#536267}
 .service-perspectives-bottom{display:flex;justify-content:center;margin-top:28px}
 @media(max-width:1000px){#main .home-page .service-perspectives-grid{gap:24px 16px}#main .service-perspective-card{flex-basis:calc((100% - 16px)/2)}}
