@@ -442,7 +442,7 @@ export const PROJECT_REGISTER: ProjectRecord[] = registerRows.map(([name, indust
   scope: registerScopes[index] ?? '',
 }));
 
-export const CLIENT_LOGOS = Object.entries(import.meta.glob('/src/assets/client logos/*.{jpg,jpeg,png,webp,svg}', { eager: true, query: '?url', import: 'default' })).filter(([path]) => !/^c(?:[1-9]|1[0-9]|2[0-4])\.jpg$/i.test(path.split('/').pop() ?? '')).map(([, url]) => url) as string[];
+export const CLIENT_LOGOS = Object.entries(import.meta.glob('/src/assets/client logos/*-130.webp', { eager: true, query: '?url', import: 'default' })).map(([, url]) => url) as string[];
 
 export const GALLERY = FIELD_GALLERY.map(([image]) => image);
 
